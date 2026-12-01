@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Scaffold
@@ -61,11 +62,24 @@ fun GenerosScreen(
                 .padding(vertical = 24.dp, horizontal = 16.dp)
         ) {
 
-            items(generosDummy) { genero ->
+            items(
+                count = generosDummy.size,
+                span = { index ->
+
+                    val esUltimoImpar = (index == generosDummy.lastIndex) && (generosDummy.size % 2 != 0)
+
+                    GridItemSpan(if (esUltimoImpar) 2 else 1)
+
+                }) { index ->
+
+                val esUltimoImpar = (index == generosDummy.lastIndex) && (generosDummy.size % 2 != 0)
+
+                val genero = generosDummy[index]
 
                 ItemGenero(
                     imagen = R.drawable.genero_ficcion,
-                    nombre = genero
+                    nombre = genero,
+                    ocupaDobleEspacio = esUltimoImpar
                 )
             }
         }
