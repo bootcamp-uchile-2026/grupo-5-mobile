@@ -1,15 +1,20 @@
 package cl.bootcamp.leeconnos.data.api
 
+import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
 import cl.bootcamp.leeconnos.data.api.dto.AuthRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.AuthResponseDto
+import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
 import cl.bootcamp.leeconnos.data.api.dto.CrearDireccionRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.DireccionDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
+import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RegistroRequestDto
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface LeeconnosApi {
@@ -25,12 +30,33 @@ interface LeeconnosApi {
         @Body request: RegistroRequestDto
     ): Response<AuthResponseDto>
 
+
     //Libros
     @GET("libros")
     suspend fun getLibros(
         @Query("page") page: Int = 1,
         @Query("limit") limit: Int = 6
     ): Response<LibrosPaginadosDto>
+
+    //Carrito
+    @GET("carrito")
+    suspend fun getCarrito(): Response<CarritoDto>
+
+    @POST("carrito/items")
+    suspend fun agregarAlCarrito(
+        @Body request: AgregarCarritoRequest
+    ): Response<CarritoDto>
+
+    @POST("carrito/items/{libroId}")
+    suspend fun modificarCantidadCarrito(
+        @Path("libroId") libroId: String,
+        @Body request: ModificarCantidadRequest
+    ): Response<CarritoDto>
+
+    @DELETE("carrito/{libroId}")
+    suspend fun eliminarDelCarrito(
+        @Path("libroId") libroId: String
+    ): Response<CarritoDto>
 
     //Direcciones
     @GET("direcciones")
