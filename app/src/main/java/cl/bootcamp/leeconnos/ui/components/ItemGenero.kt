@@ -1,6 +1,7 @@
 package cl.bootcamp.leeconnos.ui.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -21,15 +22,18 @@ import androidx.compose.ui.unit.dp
 fun ItemGenero(
     imagen: Int,
     nombre: String,
-    ocupaDobleEspacio: Boolean = false
+    ocupaDobleEspacio: Boolean = false,
+    onClick: () -> Unit
 ) {
 
-    val anchoItem = if (ocupaDobleEspacio) .4f else .8f
+    val anchoItem = if (ocupaDobleEspacio) .35f else .7f
 
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
     ) {
 
         Image(

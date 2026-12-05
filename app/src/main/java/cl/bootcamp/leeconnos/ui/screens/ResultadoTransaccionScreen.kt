@@ -1,17 +1,12 @@
 package cl.bootcamp.leeconnos.ui.screens
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.ui.components.PlantillaResultadoTransaccion
-import cl.bootcamp.leeconnos.ui.components.botones.BotonPrincipal
-import cl.bootcamp.leeconnos.ui.components.bottombar.BottomBarSecundario
+import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
 
 @Composable
 fun ResultadoTransaccionScreen(
@@ -22,17 +17,11 @@ fun ResultadoTransaccionScreen(
 
     Scaffold(
         bottomBar = {
-            BottomBarSecundario(
-                content = {
-                    BotonPrincipal(
-                        textoBtn = "Ir al home",
-                        onClick = onNavigateToHome,
-                        textStyle = MaterialTheme.typography.bodyMedium,
-                        textFontWeight = FontWeight.Bold,
-                        contentPadding = PaddingValues(vertical = 20.dp)
-                    )
-                }
-            )
+
+            AppBottomBar(
+                rutaActual = TODO(),
+                onNavigateTo = TODO()
+            ) 
         }
     ) { paddingValues ->
 

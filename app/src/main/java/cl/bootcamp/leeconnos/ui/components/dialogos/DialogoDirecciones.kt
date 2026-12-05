@@ -145,7 +145,6 @@ fun DialogoDirecciones(
             }
 
 
-            //Por ahora hardcodeadas por falta de endpoint para manejar direcciones guardadas
             items(listaDirecciones) { direccion ->
 
                 //item de lista

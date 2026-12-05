@@ -197,14 +197,27 @@ fun LeeconnosApp(
                 GenerosScreen(
                     mainViewModel = mainViewModel,
                     onNavigateBottomBar = onNavigateBottomBar,
-                    onNavigateTo = { ruta ->
-                        navController.navigate(ruta)
+                    onNavigateTo = { categoria ->
+                        navController.navigate(SecondaryRoutes.Catalogo.route + "/$categoria")
                     }
                 )
             }
 
-            composable(SecondaryRoutes.Catalogo.route) {
-                CatalogoScreen()
+            composable(
+                route = SecondaryRoutes.Catalogo.route + "/{categoria}",
+                arguments = listOf(navArgument("categoria") { type = NavType.StringType})
+
+            ) { backStackEntry ->
+
+                val categoria = backStackEntry.arguments?.getString("categoria") ?: ""
+
+                CatalogoScreen(
+                    categoria = categoria,
+                    onNavigateBack = { navController.popBackStack() },
+                    onNavigateTo = { ruta ->
+                        navController.navigate(ruta)
+                    }
+                )
             }
         }
 
