@@ -37,7 +37,13 @@ sealed class SecondaryRoutes(
         icon = R.drawable.ic_corazon_deseados
     )
 
-    // CATALOGO [Flotante]
+    // CATALOGO
+    object Catalogo : SecondaryRoutes(
+        route = "catalogo",
+        title = "Catálogo"
+    )
+
+    // FICHA LIBRO [Flotante]
     object FichaLibro : SecondaryRoutes(
         route = "ficha_libro",
         title = "Ficha del Libro"
@@ -69,6 +75,7 @@ sealed class SecondaryRoutes(
         route = "resultado_transaccion",
         title = ""
     )
+
 
     // PENDIENTES (sin Wireframes)
 
@@ -111,27 +118,4 @@ sealed class SecondaryRoutes(
         route = "ayuda",
         title = "Ayuda"
     )
-
-//    companion object {
-//        fun getValues(): List<SecondaryRoutes> = listOf(
-//            BienvenidaScreen,
-//            LoginScreen,
-//            Carrito,
-//            ConfirmacionCompra,
-//            AgregarDireccion,
-//            AgregarTarjeta,
-//            ResultadoTransaccion,
-//            ListaDeseados,
-//            FichaLibro,
-//            Resenas,
-//            FichaLibrero,
-//            MiPerfil,
-//            HistorialCompras,
-//            MiBiblioteca,
-//            MisResenas,
-//            MisConsultas,
-//            Configuracion,
-//            Ayuda
-//        )
-//    }
 }

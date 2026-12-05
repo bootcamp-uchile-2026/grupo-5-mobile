@@ -94,10 +94,10 @@ fun LoginScreen(
                 .fillMaxSize()
         ) {
             Image(
-                painter = painterResource(id = R.drawable.imagen_login),
+                painter = painterResource(id = R.drawable.fondo_login),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxSize()
             )
 
             Card(
