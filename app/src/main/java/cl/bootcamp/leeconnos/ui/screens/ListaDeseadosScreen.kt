@@ -59,7 +59,7 @@ fun ListaDeseadosScreen(
             item {
 
                 CantidadItems(
-                    cantidadItems = { listaItems.size }
+                    cantidadItems = { listaItems.sumOf { it.cantidad } }
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))

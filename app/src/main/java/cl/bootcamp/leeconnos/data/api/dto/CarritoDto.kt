@@ -32,7 +32,7 @@ data class ItemCarritoDto(
     val disponible: Boolean
 )
 
-data class AgregarCarritoDto(
+data class AgregarCarritoRequest(
     @SerializedName("libroId")
     val libroId: String,
     @SerializedName("cantidad")
