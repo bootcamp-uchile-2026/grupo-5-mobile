@@ -13,6 +13,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -47,13 +48,13 @@ interface LeeconnosApi {
         @Body request: AgregarCarritoRequest
     ): Response<CarritoDto>
 
-    @POST("carrito/items/{libroId}")
+    @PATCH("carrito/items/{libroId}")
     suspend fun modificarCantidadCarrito(
         @Path("libroId") libroId: String,
         @Body request: ModificarCantidadRequest
     ): Response<CarritoDto>
 
-    @DELETE("carrito/{libroId}")
+    @DELETE("carrito/items/{libroId}")
     suspend fun eliminarDelCarrito(
         @Path("libroId") libroId: String
     ): Response<CarritoDto>
