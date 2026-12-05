@@ -82,6 +82,13 @@ class MainViewModel(
 
     //Carrito
 
+    fun sincronizarCarrito() {
+
+        viewModelScope.launch {
+            libroRepository.sincronizarCarrito()
+        }
+    }
+
     fun agregarItemCarrito(libro: Libro) {
 
         viewModelScope.launch {

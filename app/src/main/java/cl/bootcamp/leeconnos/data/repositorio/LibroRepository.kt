@@ -47,19 +47,22 @@ class LibroRepository(
         .map { lista -> lista.map { it.toDataClass() } }
 
 
+    //Sincroniza al entrar al carrito por si hay diferencia con el servidor
     suspend fun sincronizarCarrito(): Result<Unit> {
 
         return withContext(Dispatchers.IO) {
 
             try {
+                //Intento de obtener datos de carrito del servidor
                 val response = api.getCarrito()
 
                 if (response.isSuccessful && response.body() != null) {
-
+                    //Respuesta OK actualizamos local
                     sincronizarCarritoLocal(response.body()!!)
                     Result.success(Unit)
 
                 } else {
+                    //Respuesta fallida del servidor mostramos error
                     val mensajeError = extraerMensajeError(response)
                     Result.failure(Exception("Error al sincronizar carrito"))
                 }
@@ -74,14 +77,16 @@ class LibroRepository(
 
         return withContext(Dispatchers.IO) {
 
+            //Se guarda el estado anterior por si hay que recular al fallar la conexión con el servidor
             val estadoAnterior = libroDao.obtenerPorId(libro.id)
 
             try {
 
+                //Actualizar carrito local
                 if (estadoAnterior == null) {
 
                     libroDao.insertarOActualizar(
-                        libro.toEntity(enDeseados = false, enCarrito = true ).copy(cantidadCarrito = cantidad)
+                        libro.toEntity(enDeseados = false, enCarrito = true).copy(cantidadCarrito = cantidad)
                     )
 
                 } else {
@@ -94,18 +99,22 @@ class LibroRepository(
                     )
                 }
 
+                //Se arma el request para la consulta
                 val request = AgregarCarritoRequest(
                     libroId = libro.id,
                     cantidad = cantidad
                 )
-
+                //Intento de hacer el cambio en el servidor
                 val response = api.agregarAlCarrito(request)
 
+
                 if (response.isSuccessful && response.body() != null) {
+                    //Respuesta OK se sincroniza nuevamente el local por si hay cambios en precio o stock
                     sincronizarCarritoLocal(response.body()!!)
                     Result.success(Unit)
 
                 } else {
+                    //Respuesta fallida del servidor se vuelve al estado anterior (local también)
                     revertirCambioCarrito(estadoAnterior = estadoAnterior, libroId = libro.id)
                     val mensajeError = extraerMensajeError(response)
                     Result.failure(Exception(mensajeError))
@@ -201,15 +210,14 @@ class LibroRepository(
 
     suspend fun sincronizarCarritoLocal(carritoServidor: CarritoDto) {
 
-        libroDao.vaciarCarrito()
 
-        carritoServidor.items.forEach { itemDto ->
+        val listaParaInsertar = carritoServidor.items.map { itemDto ->
+            val existente = libroDao.obtenerPorId(libroId = itemDto.libroId)
 
-            val existente = libroDao.obtenerPorId(itemDto.libroId)
 
             if (existente != null) {
 
-                val libroActualizado = existente.copy(
+                existente.copy(
                     titulo = itemDto.titulo,
                     autor = itemDto.autor,
                     portadaUrl = itemDto.portadaUrl,
@@ -218,11 +226,9 @@ class LibroRepository(
                     cantidadCarrito = itemDto.cantidad
                 )
 
-                libroDao.insertarOActualizar(libroActualizado)
-
             } else {
 
-                val nuevoLibro = LibroEntity(
+                LibroEntity(
                     id = itemDto.libroId,
                     titulo = itemDto.titulo,
                     autor = itemDto.autor,
@@ -243,11 +249,10 @@ class LibroRepository(
                     cantidadOpiniones = 0,
                     encuadernacion = "No especificada"
                 )
-                libroDao.insertarOActualizar(nuevoLibro)
             }
         }
 
-        libroDao.limpiarHuerfanos()
+        libroDao.sincronizarCarritoCompleto(listaParaInsertar)
     }
 
     private suspend fun revertirCambioCarrito(estadoAnterior: LibroEntity?, libroId: String) {

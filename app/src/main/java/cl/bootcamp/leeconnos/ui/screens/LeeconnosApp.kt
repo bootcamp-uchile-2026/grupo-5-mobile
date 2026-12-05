@@ -65,6 +65,13 @@ fun LeeconnosApp(
         return
     }
 
+    //Sincronizamos al entrar a la aplicación
+    LaunchedEffect(estaLogueado) {
+        if (estaLogueado == true) {
+            mainViewModel.sincronizarCarrito()
+        }
+    }
+
     val rutaInicial = if (estaLogueado == true) "graph_home" else "graph_login"
 
     NavHost(
@@ -228,6 +235,12 @@ fun LeeconnosApp(
         ) {
 
             composable(SecondaryRoutes.Carrito.route) {
+
+                //Sincronizamos el carrito al entrar a la pantalla
+                LaunchedEffect(Unit) {
+                    mainViewModel.sincronizarCarrito()
+                }
+
                 CarritoScreen(
                     mainViewModel = mainViewModel,
                     onNavigateBack = { navController.popBackStack() },

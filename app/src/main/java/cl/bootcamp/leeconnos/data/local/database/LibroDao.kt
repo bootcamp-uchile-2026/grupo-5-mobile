@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -37,4 +38,18 @@ interface LibroDao {
 
     @Query("DELETE FROM libros_locales WHERE enDeseados = 0 AND enCarrito = 0")
     suspend fun limpiarHuerfanos() // Borra registros que ya no están ni en deseados ni en carrito
+
+
+    //Necesaria para problemas visuales en la cantidad del carrito que se muestra en el badge
+    @Transaction
+    suspend fun sincronizarCarritoCompleto(librosNuevos: List<LibroEntity>) {
+
+        vaciarCarrito()
+
+        librosNuevos.forEach { libro ->
+            insertarOActualizar(libro)
+        }
+
+        limpiarHuerfanos()
+    }
 }
