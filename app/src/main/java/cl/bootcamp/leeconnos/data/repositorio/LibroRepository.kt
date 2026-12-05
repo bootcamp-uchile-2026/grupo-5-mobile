@@ -1,15 +1,22 @@
 package cl.bootcamp.leeconnos.data.repositorio
 
 import cl.bootcamp.leeconnos.data.api.LeeconnosApi
+import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
+import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
+import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
+import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.local.database.LibroDao
+import cl.bootcamp.leeconnos.data.local.database.LibroEntity
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClass
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClassList
 import cl.bootcamp.leeconnos.data.mapeadores.toEntity
 import cl.bootcamp.leeconnos.data.modelos.Libro
+import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import retrofit2.Response
 
 enum class OperacionCantidad { SUMAR, RESTAR }
 
@@ -39,43 +46,228 @@ class LibroRepository(
     val carrito: Flow<List<Libro>> = libroDao.obtenerCarrito()
         .map { lista -> lista.map { it.toDataClass() } }
 
-    suspend fun agregarAlCarrito(libro: Libro, cantidad: Int = 1) {
-        val existente = libroDao.obtenerPorId(libro.id)
-        if (existente == null) {
-            libroDao.insertarOActualizar(
-                libro.toEntity(enDeseados = false, enCarrito = true).copy(cantidadCarrito = cantidad)
-            )
-        } else {
-            val nuevaCantidad = if (existente.enCarrito) existente.cantidadCarrito + cantidad else cantidad
-            libroDao.actualizarEstadoCarrito(libro.id, enCarrito = true, cantidad = nuevaCantidad)
+
+    suspend fun sincronizarCarrito(): Result<Unit> {
+
+        return withContext(Dispatchers.IO) {
+
+            try {
+                val response = api.getCarrito()
+
+                if (response.isSuccessful && response.body() != null) {
+
+                    sincronizarCarritoLocal(response.body()!!)
+                    Result.success(Unit)
+
+                } else {
+                    val mensajeError = extraerMensajeError(response)
+                    Result.failure(Exception("Error al sincronizar carrito"))
+                }
+
+            } catch (e: Exception) {
+                Result.failure(Exception("Sin conexión a internet"))
+            }
         }
     }
 
-    suspend fun modificarCantidadCarrito(libroId: String, operacion: OperacionCantidad) {
-        val existente = libroDao.obtenerPorId(libroId) ?: return
+    suspend fun agregarAlCarrito(libro: Libro, cantidad: Int = 1): Result<Unit> {
 
-        val nuevaCantidad = when (operacion) {
-            OperacionCantidad.SUMAR -> existente.cantidadCarrito + 1
-            OperacionCantidad.RESTAR -> existente.cantidadCarrito - 1
-        }
+        return withContext(Dispatchers.IO) {
 
-        if (nuevaCantidad > 0) {
-            libroDao.actualizarCantidadCarrito(libroId, nuevaCantidad)
+            val estadoAnterior = libroDao.obtenerPorId(libro.id)
 
-        } else {
-            eliminarDelCarrito(libroId)
+            try {
+
+                if (estadoAnterior == null) {
+
+                    libroDao.insertarOActualizar(
+                        libro.toEntity(enDeseados = false, enCarrito = true ).copy(cantidadCarrito = cantidad)
+                    )
+
+                } else {
+
+                    val nuevaCantidad = if (estadoAnterior.enCarrito) estadoAnterior.cantidadCarrito + cantidad else cantidad
+                    libroDao.actualizarEstadoCarrito(
+                        libroId = libro.id,
+                        enCarrito = true,
+                        cantidad = nuevaCantidad
+                    )
+                }
+
+                val request = AgregarCarritoRequest(
+                    libroId = libro.id,
+                    cantidad = cantidad
+                )
+
+                val response = api.agregarAlCarrito(request)
+
+                if (response.isSuccessful && response.body() != null) {
+                    sincronizarCarritoLocal(response.body()!!)
+                    Result.success(Unit)
+
+                } else {
+                    revertirCambioCarrito(estadoAnterior = estadoAnterior, libroId = libro.id)
+                    val mensajeError = extraerMensajeError(response)
+                    Result.failure(Exception(mensajeError))
+                }
+
+            } catch (e: Exception) {
+
+                revertirCambioCarrito(estadoAnterior = estadoAnterior, libroId = libro.id)
+                Result.failure(Exception("Verifica tu conexión a internet"))
+            }
         }
     }
 
-    suspend fun eliminarDelCarrito(libroId: String) {
-        libroDao.actualizarEstadoCarrito(libroId, enCarrito = false, cantidad = 1)
-        libroDao.limpiarHuerfanos()
+    suspend fun modificarCantidadCarrito(libroId: String, operacion: OperacionCantidad): Result<Unit> {
+
+        return withContext(Dispatchers.IO) {
+
+            val estadoAnterior = libroDao.obtenerPorId(libroId) ?: return@withContext Result.failure(Exception("Libro no encontrado"))
+
+            val nuevaCantidad = when (operacion) {
+                OperacionCantidad.SUMAR -> estadoAnterior.cantidadCarrito + 1
+                OperacionCantidad.RESTAR -> estadoAnterior.cantidadCarrito - 1
+            }
+
+            try {
+
+                if (nuevaCantidad > 0) {
+                    libroDao.actualizarCantidadCarrito(libroId = libroId, cantidad = nuevaCantidad)
+
+                } else {
+                    libroDao.actualizarEstadoCarrito(libroId = libroId, enCarrito = false, cantidad = 0)
+                    libroDao.limpiarHuerfanos()
+                }
+
+                val response = if (nuevaCantidad > 0) {
+                    api.modificarCantidadCarrito(libroId = libroId, request = ModificarCantidadRequest(nuevaCantidad))
+
+                } else {
+                    api.eliminarDelCarrito(libroId)
+                }
+
+                if (response.isSuccessful && response.body() != null) {
+                    sincronizarCarritoLocal(response.body()!!)
+                    Result.success(Unit)
+
+                } else {
+                    revertirCambioCarrito(estadoAnterior = estadoAnterior, libroId = libroId)
+                    val mensajeError = extraerMensajeError(response)
+                    Result.failure(Exception(mensajeError))
+                }
+
+            } catch (e: Exception) {
+                revertirCambioCarrito(estadoAnterior = estadoAnterior, libroId = libroId)
+                Result.failure(Exception("Verifica tu conexión a internet"))
+            }
+        }
+    }
+
+    suspend fun eliminarDelCarrito(libroId: String): Result<Unit> {
+
+        return withContext(Dispatchers.IO) {
+
+            val estadoAnterior = libroDao.obtenerPorId(libroId) ?: return@withContext Result.failure(Exception("Libro no encontrado"))
+
+            try {
+
+                libroDao.actualizarEstadoCarrito(libroId = libroId, enCarrito = false, cantidad = 0)
+                libroDao.limpiarHuerfanos()
+
+                val response = api.eliminarDelCarrito(libroId)
+
+                if (response.isSuccessful && response.body() != null) {
+                    sincronizarCarritoLocal(response.body()!!)
+                    Result.success(Unit)
+
+                } else {
+                    revertirCambioCarrito(estadoAnterior, libroId)
+                    val mensajeError = extraerMensajeError(response)
+                    Result.failure(Exception(mensajeError))
+                }
+
+            } catch (e: Exception) {
+                revertirCambioCarrito(estadoAnterior = estadoAnterior, libroId = libroId)
+                Result.failure(Exception("Verifica tu conexión a internet"))
+            }
+        }
     }
 
     suspend fun vaciarCarrito() {
         libroDao.vaciarCarrito()
         libroDao.limpiarHuerfanos()
     }
+
+    suspend fun sincronizarCarritoLocal(carritoServidor: CarritoDto) {
+
+        libroDao.vaciarCarrito()
+
+        carritoServidor.items.forEach { itemDto ->
+
+            val existente = libroDao.obtenerPorId(itemDto.libroId)
+
+            if (existente != null) {
+
+                val libroActualizado = existente.copy(
+                    titulo = itemDto.titulo,
+                    autor = itemDto.autor,
+                    portadaUrl = itemDto.portadaUrl,
+                    precio = itemDto.precioUnitario,
+                    enCarrito = true,
+                    cantidadCarrito = itemDto.cantidad
+                )
+
+                libroDao.insertarOActualizar(libroActualizado)
+
+            } else {
+
+                val nuevoLibro = LibroEntity(
+                    id = itemDto.libroId,
+                    titulo = itemDto.titulo,
+                    autor = itemDto.autor,
+                    precio = itemDto.precioUnitario,
+                    precioAnterior = itemDto.precioUnitario, // Asumimos sin descuento temporalmente
+                    portadaUrl = itemDto.portadaUrl,
+                    enCarrito = true,
+                    cantidadCarrito = itemDto.cantidad,
+                    enDeseados = false,
+
+                    //Valores por defecto para campos obligatorios en Room que no vienen en el CarritoDto
+                    editorial = "No disponible",
+                    paginas = 0,
+                    dimensiones = "",
+                    enOferta = false,
+                    descuentoPorcentaje = 0,
+                    calificacion = 0.0,
+                    cantidadOpiniones = 0,
+                    encuadernacion = "No especificada"
+                )
+                libroDao.insertarOActualizar(nuevoLibro)
+            }
+        }
+
+        libroDao.limpiarHuerfanos()
+    }
+
+    private suspend fun revertirCambioCarrito(estadoAnterior: LibroEntity?, libroId: String) {
+
+        if (estadoAnterior == null) {
+
+            libroDao.actualizarEstadoCarrito(
+                libroId = libroId,
+                enCarrito = false,
+                cantidad = 0
+            )
+
+            libroDao.limpiarHuerfanos()
+
+        } else {
+
+            libroDao.insertarOActualizar(estadoAnterior)
+        }
+    }
+
 
 
     suspend fun obtenerLibrosHome(page: Int = 1): Result<List<Libro>> {
@@ -98,6 +290,27 @@ class LibroRepository(
             } catch (e: Exception) {
                 Result.failure(Exception("Verifica tu conexión a internet"))
             }
+        }
+    }
+
+    private fun extraerMensajeError(response: Response<*>): String {
+
+        return try {
+
+            val errorBody = response.errorBody()?.string()
+
+            if (!errorBody.isNullOrEmpty()) {
+
+                val apiError = Gson().fromJson(errorBody, ApiErrorDto::class.java)
+
+                apiError.message ?: apiError.error ?: "Error del servidor (${response.code()})"
+
+            } else {
+                "Error inesperado del servidor (${response.code()})"
+            }
+
+        } catch (e: Exception) {
+            "Error al procesar la respuesta del servidor"
         }
     }
 }
