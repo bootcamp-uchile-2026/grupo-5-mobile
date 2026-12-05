@@ -84,7 +84,7 @@ fun CarritoScreen(
             item {
 
                 CantidadItems(
-                    cantidadItems = { itemsCarrito.size }
+                    cantidadItems = { itemsCarrito.sumOf { it.cantidad } }
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
