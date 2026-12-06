@@ -41,7 +41,7 @@ private val LightColorScheme = lightColorScheme(
     onSurface = brandNeutral,
 
     surfaceVariant = brandNeutralLight,
-    onSurfaceVariant = brandNeutral,
+    onSurfaceVariant = brandNeutral700,
     outline = brandNeutralLight,
 )
 

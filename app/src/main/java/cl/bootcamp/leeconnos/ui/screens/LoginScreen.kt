@@ -181,7 +181,7 @@ fun LoginScreen(
                                 text = "¿Olvidaste tu contraseña?",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.inverseSurface,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textDecoration = TextDecoration.Underline,
                                 modifier = Modifier
                                     .clickable {
