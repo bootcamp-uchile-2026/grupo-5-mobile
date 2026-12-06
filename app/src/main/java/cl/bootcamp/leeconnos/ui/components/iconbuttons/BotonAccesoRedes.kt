@@ -30,7 +30,7 @@ fun BotonAccesoRedes(
                 shape = MaterialTheme.shapes.medium
             )
             .background(
-                color = MaterialTheme.colorScheme.background,
+                color = MaterialTheme.colorScheme.surface,
                 shape = MaterialTheme.shapes.medium
             )
     ) {

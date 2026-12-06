@@ -24,7 +24,7 @@ fun BotonSelectorAutenticacion(
 
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
-        color = if (activo) MaterialTheme.colorScheme.background else Color.Transparent,
+        color = if (activo) MaterialTheme.colorScheme.surface else Color.Transparent,
         border = if (activo) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         modifier = modifier
             .clickable {
@@ -36,7 +36,7 @@ fun BotonSelectorAutenticacion(
                 text = textoBtn,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = if (activo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                color = if (activo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .padding(vertical = 16.dp)
             )

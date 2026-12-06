@@ -75,6 +75,7 @@ fun CampoTexto(
             onValueChange(valorAjustado.text)
         },
         label = { Text(text = label, style = MaterialTheme.typography.bodySmall) },
+        placeholder = {  },
         enabled = enabled,
         isError = isError,
         singleLine = true,
@@ -122,13 +123,13 @@ fun CampoTexto(
         },
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
 
-            focusedContainerColor = MaterialTheme.colorScheme.background,
-            unfocusedContainerColor = MaterialTheme.colorScheme.background,
+            focusedContainerColor = MaterialTheme.colorScheme.surface,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
 
-            errorContainerColor = MaterialTheme.colorScheme.background,
-            disabledContainerColor = MaterialTheme.colorScheme.background
+            errorContainerColor = MaterialTheme.colorScheme.errorContainer,
+            disabledContainerColor = MaterialTheme.colorScheme.surface
         )
     )
 }

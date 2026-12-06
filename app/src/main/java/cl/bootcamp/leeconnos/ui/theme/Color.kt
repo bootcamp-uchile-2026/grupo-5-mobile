@@ -76,7 +76,9 @@ data class ExtendedColors(
 
     val info: Color,
     val infoContainer: Color,
-    val onInfoContainer: Color
+    val onInfoContainer: Color,
+
+    val elevationBase: Color
 )
 
 
