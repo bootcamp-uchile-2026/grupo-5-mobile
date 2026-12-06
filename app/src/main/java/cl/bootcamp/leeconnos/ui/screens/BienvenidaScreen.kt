@@ -73,7 +73,9 @@ fun BienvenidaScreen(
 
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp)
             ) {
 
                 BotonPrincipal(
@@ -102,7 +104,7 @@ fun BienvenidaScreen(
 
                     Text(
                         text = "Regístrate aquí",
-                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        color = MaterialTheme.colorScheme.secondary,
                         style = MaterialTheme.typography.bodyMedium,
 
                         textDecoration = TextDecoration.Underline
