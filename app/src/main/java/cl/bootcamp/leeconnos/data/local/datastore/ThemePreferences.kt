@@ -20,7 +20,7 @@ class ThemePreferences(private val context: Context) {
         private val KEY_IS_DARK_MODE = booleanPreferencesKey("is_dark_mode")
     }
 
-    val isDarkMode: Flow<Boolean> = context.dataStore.data
+    val isDarkMode: Flow<Boolean?> = context.dataStore.data
         .catch { exception ->
 
             if (exception is IOException) {
@@ -31,12 +31,18 @@ class ThemePreferences(private val context: Context) {
             }
         }
         .map { preferences ->
-            preferences[KEY_IS_DARK_MODE] ?: false
+            preferences[KEY_IS_DARK_MODE]
         }
 
-    suspend fun saveDarkMode(isDark: Boolean) {
+    suspend fun guardarDarkMode(isDark: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[KEY_IS_DARK_MODE] = isDark
+        }
+    }
+
+    suspend fun clearThemePreference() {
+        context.dataStore.edit { preferences ->
+            preferences.remove(KEY_IS_DARK_MODE)
         }
     }
 }

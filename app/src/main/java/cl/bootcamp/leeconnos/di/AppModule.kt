@@ -127,7 +127,8 @@ val appModule = module {
 
     viewModel {
         MiCuentaViewModel(
-            authRepository = get()
+            authRepository = get(),
+            themeRepository = get()
         )
     }
 }

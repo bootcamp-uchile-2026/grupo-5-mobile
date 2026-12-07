@@ -1,5 +1,6 @@
 package cl.bootcamp.leeconnos.ui.screens
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -76,11 +77,14 @@ fun MiCuentaScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                 ) {
+
+                    val temaActualOscuro = isDark ?: isSystemInDarkTheme()
+
                     IconButton(
-                        onClick = { mainViewModel.toggleDarkMode(isDark ?: false) }
+                        onClick = { mainViewModel.toggleDarkMode(temaActualOscuro) }
                     ) {
                         Icon(
-                            imageVector = if (isDark ?: false) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            imageVector = if (temaActualOscuro) Icons.Default.LightMode else Icons.Default.DarkMode,
                             contentDescription = "Cambiar tema"
                         )
                     }
