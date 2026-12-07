@@ -50,6 +50,11 @@ interface LeeconnosApi {
         @Body request: RefreshTokenRequestDto
     ): Call<AuthResponseDto>
 
+    @POST("auth/logout")
+    suspend fun logout(
+        @Body request: RefreshTokenRequestDto
+    ): Response<Unit>
+
     //Libros
     @GET("libros")
     suspend fun getLibros(
