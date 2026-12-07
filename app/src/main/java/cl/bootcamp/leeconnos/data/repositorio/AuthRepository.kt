@@ -2,6 +2,7 @@ package cl.bootcamp.leeconnos.data.repositorio
 
 import cl.bootcamp.leeconnos.data.api.LeeconnosApi
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
+import cl.bootcamp.leeconnos.data.api.dto.AuthGoogleRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.AuthRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.RegistroRequestDto
 import cl.bootcamp.leeconnos.data.local.datastore.AuthPreferences
@@ -79,6 +80,35 @@ class AuthRepository(
         } catch(e: Exception) {
 
             AuthResult.Error("Error de conexión. Revisa tu internet.")
+        }
+    }
+
+    suspend fun loginConGoogle(idToken: String): AuthResult {
+
+        return try {
+
+            val response = api.loginGoogle(AuthGoogleRequestDto(idToken))
+
+            if (response.isSuccessful && response.body() != null) {
+
+                val data = response.body()!!
+
+                authPreferences.saveAuthData(
+                    accessToken = data.accessToken,
+                    refreshToken = data.refreshToken,
+                    userId = data.usuario.id,
+                    userName = data.usuario.nombreCompleto,
+                    userEmail = data.usuario.email
+                )
+
+                AuthResult.Success
+
+            } else {
+                AuthResult.Error(parsearErrorApi(response.errorBody()?.string()))
+            }
+
+        } catch (e: Exception) {
+            AuthResult.Error("Error de conexión.")
         }
     }
 

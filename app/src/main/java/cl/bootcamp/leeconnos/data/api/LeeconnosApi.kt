@@ -1,6 +1,7 @@
 package cl.bootcamp.leeconnos.data.api
 
 import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
+import cl.bootcamp.leeconnos.data.api.dto.AuthGoogleRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.AuthRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.AuthResponseDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
@@ -29,6 +30,11 @@ interface LeeconnosApi {
     @POST("auth/registro")
     suspend fun registro(
         @Body request: RegistroRequestDto
+    ): Response<AuthResponseDto>
+
+    @POST("auth/google")
+    suspend fun loginGoogle(
+        @Body request: AuthGoogleRequestDto
     ): Response<AuthResponseDto>
 
 
