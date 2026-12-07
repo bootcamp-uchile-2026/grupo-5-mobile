@@ -31,6 +31,12 @@ class AuthPreferences(private val context: Context) {
         }
         .map { preferences -> preferences[KEY_USER_ID] }
 
+    val userName: Flow<String?> = context.dataStore.data
+        .catch { exception ->
+            if (exception is IOException) emit(emptyPreferences()) else throw exception
+        }
+        .map { preferences -> preferences[KEY_USER_NAME] }
+
 
     suspend fun saveAuthData(
         accessToken: String,

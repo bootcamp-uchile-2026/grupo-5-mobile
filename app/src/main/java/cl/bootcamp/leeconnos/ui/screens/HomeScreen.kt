@@ -43,6 +43,8 @@ fun HomeScreen(
     val itemsCarrito by mainViewModel.itemsCarrito.collectAsState()
     val itemsListaDeseados by mainViewModel.itemsListaDeseados.collectAsState()
 
+    val nombreUsuario by mainViewModel.nombreUsuario.collectAsState()
+
     Scaffold(
         topBar = {
             AppTopBarDefault(
@@ -73,7 +75,7 @@ fun HomeScreen(
 
             item {
                 SeccionBienvenida(
-                    nombre = "Maxi"//TODO: Cambiar por DataSource
+                    nombre = nombreUsuario
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))

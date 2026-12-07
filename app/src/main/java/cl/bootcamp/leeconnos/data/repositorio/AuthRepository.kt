@@ -21,6 +21,8 @@ class AuthRepository(
 
     val estaLogueado: Flow<Boolean> = authPreferences.accessToken.map { it != null }
 
+    val nombreUsuario: Flow<String?> = authPreferences.userName
+
     suspend fun login(email: String, contrasena: String): AuthResult {
 
         return try {
