@@ -1,5 +1,6 @@
 package cl.bootcamp.leeconnos.ui.components.dialogos
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -11,18 +12,22 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.data.modelos.Direccion
 import cl.bootcamp.leeconnos.ui.components.campostexto.Buscador
 import cl.bootcamp.leeconnos.ui.components.botones.BotonPrincipal
 import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
+import cl.bootcamp.leeconnos.ui.theme.AppOpacidades
+import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 import com.google.android.libraries.places.api.model.AutocompletePrediction
 
 @Composable
@@ -41,10 +46,31 @@ fun DialogoDirecciones(
     onDismiss: () -> Unit
 ) {
 
+    val shadowColor10 = LocalExtendedColors.current.elevationBase.copy(alpha = AppOpacidades.elevation10)
+
     Card(
-        shape = MaterialTheme.shapes.large,
         modifier = Modifier
+            .shadow(
+                elevation = 6.dp,
+                shape = MaterialTheme.shapes.large,
+                spotColor = shadowColor10,
+                ambientColor = shadowColor10
+            )
+            .shadow(
+                elevation = 15.dp,
+                shape = MaterialTheme.shapes.large,
+                spotColor = shadowColor10,
+                ambientColor = shadowColor10
+            )
             .fillMaxWidth()
+            .heightIn(max = 860.dp),
+
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ),
+        shape = MaterialTheme.shapes.large,
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
 
         LazyColumn (
