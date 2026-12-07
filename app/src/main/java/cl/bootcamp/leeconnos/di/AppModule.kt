@@ -44,7 +44,7 @@ val appModule = module {
     }
 
     single {
-        get<ApiClient>().apiService
+        get<ApiClient>().getApi()
     }
 
     single {
