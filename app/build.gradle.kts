@@ -94,6 +94,9 @@ dependencies {
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
 
+    //Facebook SDK
+    implementation(libs.facebook.login)
+
 
     //Tests
     testImplementation(libs.junit)

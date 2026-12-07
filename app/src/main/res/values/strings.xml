@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">LeeConNos</string>
+
+    <!-- Credenciales que necesita facebook | TODO: Esperar a que backend entregue los id -->
+    <string name="facebook_app_id">[APP_ID]</string>
+    <string name="facebook_client_token">[CLIENT_TOKEN]</string>
+    <string name="fb_login_protocol_scheme">fb[app_id]</string>
 </resources>
