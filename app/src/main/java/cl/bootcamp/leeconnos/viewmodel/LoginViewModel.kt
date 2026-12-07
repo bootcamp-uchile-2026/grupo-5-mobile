@@ -167,4 +167,23 @@ class LoginViewModel(
             }
         }
     }
+
+    fun loginConGoogle(idToken: String) {
+
+        viewModelScope.launch {
+
+            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+
+            when (val resultado = authRepository.loginConGoogle(idToken)) {
+
+                is AuthResult.Success -> {
+                    _uiState.update { it.copy(isLoading = false, loginExitoso = true) }
+                }
+
+                is AuthResult.Error -> {
+                    _uiState.update { it.copy(isLoading = false, errorMessage = resultado.mensaje) }
+                }
+            }
+        }
+    }
 }

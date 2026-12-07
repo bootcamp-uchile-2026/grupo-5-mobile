@@ -11,7 +11,7 @@ import kotlinx.coroutines.CancellationException
 
 class GoogleAuthClient(
     private val context: Context,
-    private val webClientId: String = ""//TODO: Agregar mi web client id
+    private val webClientId: String = ""//TODO: Agregar web client id
 ) {
     private val credentialManager = CredentialManager.create(context)
 
