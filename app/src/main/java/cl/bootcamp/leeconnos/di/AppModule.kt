@@ -13,6 +13,7 @@ import cl.bootcamp.leeconnos.viewmodel.CheckoutViewModel
 import cl.bootcamp.leeconnos.viewmodel.HomeViewModel
 import cl.bootcamp.leeconnos.viewmodel.LoginViewModel
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
+import cl.bootcamp.leeconnos.viewmodel.MiCuentaViewModel
 import com.google.android.libraries.places.api.Places
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
@@ -120,6 +121,12 @@ val appModule = module {
 
     viewModel {
         LoginViewModel(
+            authRepository = get()
+        )
+    }
+
+    viewModel {
+        MiCuentaViewModel(
             authRepository = get()
         )
     }
