@@ -159,22 +159,24 @@ fun LoginScreen(
 
                             CampoTexto(
                                 texto = uiState.email,
-                                label = "Correo electrónico *",
+                                label = "Correo electrónico",
                                 onValueChange = { nuevoEmail ->
                                     loginViewModel.onEmailChange(nuevoEmail)
                                 },
                                 isError = uiState.errorMessage != null,
+                                esObligatorio = true,
                                 keyboardType = KeyboardType.Text //Por ahora obligado por el problema del recuadro amarillo
                             )
 
                             CampoTexto(
                                 texto = uiState.contrasena,
-                                label = "Contraseña *",
+                                label = "Contraseña",
                                 onValueChange = { nuevaContrasena ->
                                     loginViewModel.onContrasenaChange(nuevaContrasena)
                                 },
                                 isError = uiState.errorMessage != null,
                                 keyboardType = KeyboardType.Password,
+                                esObligatorio = true,
                                 esContrasena = true,
                                 modifier = Modifier.padding(bottom = 16.dp)
                             )

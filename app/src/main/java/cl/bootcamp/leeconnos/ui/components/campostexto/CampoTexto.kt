@@ -19,11 +19,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.R
 
@@ -35,6 +38,7 @@ fun CampoTexto(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     isError: Boolean = false,
+    esObligatorio: Boolean = false,
     mensajeError: String? = null,
     keyboardType: KeyboardType = KeyboardType.Text,
     esContrasena: Boolean = false
@@ -74,8 +78,21 @@ fun CampoTexto(
 
             onValueChange(valorAjustado.text)
         },
-        label = { Text(text = label, style = MaterialTheme.typography.bodySmall) },
-        placeholder = {  },
+        label = {
+
+            Text(
+                text = buildAnnotatedString {
+                    append(label)
+
+                    if (esObligatorio) {
+                        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.error)) {
+                            append(" *")
+                        }
+                    }
+                },
+                style = MaterialTheme.typography.bodySmall
+            )
+        },
         enabled = enabled,
         isError = isError,
         singleLine = true,
