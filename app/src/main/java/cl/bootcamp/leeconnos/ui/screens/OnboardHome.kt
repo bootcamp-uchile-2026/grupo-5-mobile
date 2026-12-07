@@ -51,7 +51,8 @@ fun OnboardHome(
             )
         },
 
-        contentWindowInsets = WindowInsets.systemBars
+        contentWindowInsets = WindowInsets.systemBars,
+        containerColor = MaterialTheme.colorScheme.surface
 
     ) { paddingValues ->
 

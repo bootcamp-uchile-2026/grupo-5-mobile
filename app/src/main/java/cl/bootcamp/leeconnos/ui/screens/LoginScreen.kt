@@ -293,52 +293,55 @@ fun LoginScreen(
 
                             CampoTexto(
                                 texto = uiState.nombre,
-                                label = "Nombre *",
+                                label = "Nombre",
                                 onValueChange = { nuevoNombre ->
                                     loginViewModel.onNombreChange(nuevoNombre)
                                 },
-                                //isError = uiState.errorMessage != null
+                                esObligatorio = true
                             )
 
                             CampoTexto(
                                 texto = uiState.apellido,
-                                label = "Apellido *",
+                                label = "Apellido",
                                 onValueChange = { nuevoApellido ->
                                     loginViewModel.onApellidoChange(nuevoApellido)
                                 },
-                                //isError = uiState.errorMessage != null
+                                esObligatorio = true
                             )
 
                             CampoTexto(
                                 texto = uiState.email,
-                                label = "Correo electrónico *",
+                                label = "Correo electrónico",
                                 onValueChange = { nuevoEmail ->
                                     loginViewModel.onEmailChange(nuevoEmail)
                                 },
                                 isError = uiState.errorMessage != null,
-                                keyboardType = KeyboardType.Text
+                                keyboardType = KeyboardType.Text,
+                                esObligatorio = true
                             )
 
                             CampoTexto(
                                 texto = uiState.contrasena,
-                                label = "Contraseña *",
+                                label = "Contraseña",
                                 onValueChange = { nuevaContrasena ->
                                     loginViewModel.onContrasenaChange(nuevaContrasena)
                                 },
                                 isError = uiState.errorMessage != null,
                                 keyboardType = KeyboardType.Password,
+                                esObligatorio = true,
                                 esContrasena = true,
-                                modifier = Modifier.padding(bottom = 16.dp)
+                                //modifier = Modifier.padding(bottom = 16.dp)
                             )
 
                             CampoTexto(
                                 texto = uiState.repetirContrasena,
-                                label = "Repetir contraseña *",
+                                label = "Repetir contraseña",
                                 onValueChange = { nuevaContrasena ->
                                     loginViewModel.onRepetirContrasenaChange(nuevaContrasena)
                                 },
                                 isError = uiState.errorMessage != null,
                                 keyboardType = KeyboardType.Password,
+                                esObligatorio = true,
                                 esContrasena = true,
                                 modifier = Modifier.padding(bottom = 16.dp)
                             )

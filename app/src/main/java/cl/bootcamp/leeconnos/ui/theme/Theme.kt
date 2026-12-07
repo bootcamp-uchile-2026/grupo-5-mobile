@@ -34,7 +34,7 @@ private val LightColorScheme = lightColorScheme(
     errorContainer = errorPrimaryLightBg,
     onErrorContainer = errorPrimaryDark,
 
-    background = bgPrimaryWhite,
+    background = bgPrimaryWhiteAccent,
     onBackground = brandNeutral,
 
     surface = bgPrimaryWhiteAccent,
