@@ -28,6 +28,14 @@ class MainViewModel(
             initialValue = null
         )
 
+    val nombreUsuario: StateFlow<String> = authRepository.nombreUsuario
+        .map { nombre -> nombre ?: "Lector" }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = "Lector"
+        )
+
     val isDarkMode: StateFlow<Boolean?> = themeRepository.isDarkMode
         .stateIn(
             scope = viewModelScope,
