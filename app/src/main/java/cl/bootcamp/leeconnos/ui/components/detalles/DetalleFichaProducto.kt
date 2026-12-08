@@ -8,14 +8,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -27,7 +32,8 @@ import cl.bootcamp.leeconnos.ui.components.desplegables.DesplegableDetalles
 
 @Composable
 fun DetalleFichaProducto(
-    libro: Libro
+    libro: Libro,
+    //onBtnVisibleChange: (Boolean) -> Unit
 ) {
 
     Column(
@@ -110,6 +116,23 @@ fun DetalleFichaProducto(
                         fontWeight = FontWeight.Bold
                     )
                 }
+
+                //TODO: Puede que no se haga la animación
+                //Variables para calcular el momento en el que desaparece el botón y se muestra el bottom bar
+//                val density = LocalDensity.current
+//                val umbralSuperiorPx = remember(density) { with(density) { 90.dp.toPx() } }
+//
+//                Button(
+//                    onClick = {},
+//                    modifier = Modifier
+//                        .onGloballyPositioned { coordinates ->
+//
+//                            val estaVisible = coordinates.boundsInRoot().top > umbralSuperiorPx
+//                            onBtnVisibleChange(estaVisible)
+//                        }
+//                ) {
+//                    Text("Carrito")
+//                }
             }
 
             CaracteristicaFichaProducto(

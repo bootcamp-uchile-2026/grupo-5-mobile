@@ -9,6 +9,10 @@ class ThemeRepository(
     val isDarkMode: Flow<Boolean?> = themePreferences.isDarkMode
 
     suspend fun setDarkMode(isDark: Boolean) {
-        themePreferences.saveDarkMode(isDark)
+        themePreferences.guardarDarkMode(isDark)
+    }
+
+    suspend fun clearTheme() {
+        themePreferences.clearThemePreference()
     }
 }

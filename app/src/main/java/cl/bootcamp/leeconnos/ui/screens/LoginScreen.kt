@@ -1,5 +1,7 @@
 package cl.bootcamp.leeconnos.ui.screens
 
+import android.util.Log
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,12 +30,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -50,7 +55,10 @@ import cl.bootcamp.leeconnos.ui.components.selectores.ItemCheckbox
 import cl.bootcamp.leeconnos.ui.components.selectores.SelectorAutenticacion
 import cl.bootcamp.leeconnos.ui.theme.AppOpacidades
 import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
+import cl.bootcamp.leeconnos.utils.FacebookAuthClient
+import cl.bootcamp.leeconnos.utils.GoogleAuthClient
 import cl.bootcamp.leeconnos.viewmodel.LoginViewModel
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -70,6 +78,13 @@ fun LoginScreen(
             onLoginExitoso()
         }
     }
+
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val activity = LocalActivity.current
+
+    val googleAuthClient = remember { GoogleAuthClient(context) }
+    val facebookAuthClient = remember { FacebookAuthClient(context) }
 
     Scaffold(
         contentWindowInsets = WindowInsets.systemBars
@@ -263,7 +278,16 @@ fun LoginScreen(
                                     icono = R.drawable.ic_google,
                                     contentDescription = "Acceder con cuenta de google",
                                     onClick = {
-                                        //TODO: Pendiente
+
+                                        coroutineScope.launch {
+
+                                            val idToken = googleAuthClient.obtenerIdTokenGoogle()
+
+                                            if (idToken != null) {
+                                                loginViewModel.loginConGoogle(idToken)
+
+                                            }
+                                        }
                                     }
                                 )
 
@@ -273,7 +297,22 @@ fun LoginScreen(
                                     icono = R.drawable.ic_facebook,
                                     contentDescription = "Acceder con cuenta de facebook",
                                     onClick = {
-                                        //TODO: Pendiente
+
+                                        if (activity != null) {
+
+                                            facebookAuthClient.iniciarLogin(
+                                                activity = activity,
+                                                onSuccess = { accessToken ->
+                                                    loginViewModel.loginConFacebook(accessToken)
+                                                },
+                                                onError = { errorMessage ->
+                                                    Log.e("LoginScreen", "Error Facebook: $errorMessage")
+                                                }
+                                            )
+
+                                        } else {
+                                            Log.e("LoginScreen", "Activity es null, no se puede lanzar FB")
+                                        }
                                     }
                                 )
                             }

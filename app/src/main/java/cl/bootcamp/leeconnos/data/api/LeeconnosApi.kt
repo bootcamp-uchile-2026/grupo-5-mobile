@@ -1,6 +1,8 @@
 package cl.bootcamp.leeconnos.data.api
 
 import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
+import cl.bootcamp.leeconnos.data.api.dto.AuthFacebookRequestDto
+import cl.bootcamp.leeconnos.data.api.dto.AuthGoogleRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.AuthRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.AuthResponseDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
@@ -8,7 +10,9 @@ import cl.bootcamp.leeconnos.data.api.dto.CrearDireccionRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.DireccionDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
+import cl.bootcamp.leeconnos.data.api.dto.RefreshTokenRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.RegistroRequestDto
+import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -31,6 +35,25 @@ interface LeeconnosApi {
         @Body request: RegistroRequestDto
     ): Response<AuthResponseDto>
 
+    @POST("auth/google")
+    suspend fun loginGoogle(
+        @Body request: AuthGoogleRequestDto
+    ): Response<AuthResponseDto>
+
+    @POST("auth/facebook")
+    suspend fun loginFacebook(
+        @Body request: AuthFacebookRequestDto
+    ): Response<AuthResponseDto>
+
+    @POST("auth/refresh")
+    fun refreshToken(
+        @Body request: RefreshTokenRequestDto
+    ): Call<AuthResponseDto>
+
+    @POST("auth/logout")
+    suspend fun logout(
+        @Body request: RefreshTokenRequestDto
+    ): Response<Unit>
 
     //Libros
     @GET("libros")

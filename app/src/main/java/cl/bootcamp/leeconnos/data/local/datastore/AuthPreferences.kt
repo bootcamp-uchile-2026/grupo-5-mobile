@@ -25,6 +25,12 @@ class AuthPreferences(private val context: Context) {
         }
         .map { preferences -> preferences[KEY_ACCESS_TOKEN] }
 
+    val refreshToken: Flow<String?> = context.dataStore.data
+        .catch { exception ->
+            if (exception is IOException) emit(emptyPreferences()) else throw exception
+        }
+        .map { preferences -> preferences[KEY_REFRESH_TOKEN] }
+
     val userId: Flow<String?> = context.dataStore.data
         .catch { exception ->
             if (exception is IOException) emit(emptyPreferences()) else throw exception

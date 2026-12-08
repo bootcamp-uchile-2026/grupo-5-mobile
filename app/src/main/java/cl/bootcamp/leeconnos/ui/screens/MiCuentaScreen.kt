@@ -1,6 +1,8 @@
 package cl.bootcamp.leeconnos.ui.screens
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.Icon
@@ -25,6 +28,7 @@ import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarSimple
 import cl.bootcamp.leeconnos.ui.screens.screendata.ScreenRoutes
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
+import cl.bootcamp.leeconnos.viewmodel.MiCuentaViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -35,6 +39,8 @@ fun MiCuentaScreen(
 
 
     val isDark by mainViewModel.isDarkMode.collectAsStateWithLifecycle()
+
+    val miCuentaViewModel: MiCuentaViewModel = koinViewModel()
 
     Scaffold(
         topBar = {
@@ -65,17 +71,30 @@ fun MiCuentaScreen(
         ) {
 
             item {
-                Row(
-                    horizontalArrangement = Arrangement.Center,
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxWidth()
                 ) {
+
+                    val temaActualOscuro = isDark ?: isSystemInDarkTheme()
+
                     IconButton(
-                        onClick = { mainViewModel.toggleDarkMode(isDark ?: false) }
+                        onClick = { mainViewModel.toggleDarkMode(temaActualOscuro) }
                     ) {
                         Icon(
-                            imageVector = if (isDark ?: false) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            imageVector = if (temaActualOscuro) Icons.Default.LightMode else Icons.Default.DarkMode,
                             contentDescription = "Cambiar tema"
+                        )
+                    }
+
+                    IconButton(
+                        onClick = { miCuentaViewModel.onCerrarSesion() }
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Logout,
+                            contentDescription = "Cerrar sesión"
                         )
                     }
                 }

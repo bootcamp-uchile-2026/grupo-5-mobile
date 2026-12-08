@@ -1,12 +1,17 @@
 package cl.bootcamp.leeconnos.data.repositorio
 
+import android.util.Log
 import cl.bootcamp.leeconnos.data.api.LeeconnosApi
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
+import cl.bootcamp.leeconnos.data.api.dto.AuthFacebookRequestDto
+import cl.bootcamp.leeconnos.data.api.dto.AuthGoogleRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.AuthRequestDto
+import cl.bootcamp.leeconnos.data.api.dto.RefreshTokenRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.RegistroRequestDto
 import cl.bootcamp.leeconnos.data.local.datastore.AuthPreferences
 import com.google.gson.Gson
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 
 sealed class AuthResult {
@@ -82,10 +87,88 @@ class AuthRepository(
         }
     }
 
-    suspend fun logout() {
-        authPreferences.clearAuthData()
+    suspend fun loginConGoogle(idToken: String): AuthResult {
 
-        //Llamar a API en un futuro cuando esté la opción de desloguearse desde mi cuenta (falta wireframe)
+        return try {
+
+            val response = api.loginGoogle(AuthGoogleRequestDto(idToken))
+
+            if (response.isSuccessful && response.body() != null) {
+
+                val data = response.body()!!
+
+                authPreferences.saveAuthData(
+                    accessToken = data.accessToken,
+                    refreshToken = data.refreshToken,
+                    userId = data.usuario.id,
+                    userName = data.usuario.nombreCompleto,
+                    userEmail = data.usuario.email
+                )
+
+                AuthResult.Success
+
+            } else {
+                AuthResult.Error(parsearErrorApi(response.errorBody()?.string()))
+            }
+
+        } catch (e: Exception) {
+            AuthResult.Error("Error de conexión.")
+        }
+    }
+
+    suspend fun loginConFacebook(accessToken: String): AuthResult {
+
+        return try {
+
+            val response = api.loginFacebook(AuthFacebookRequestDto(accessToken))
+
+
+            if (response.isSuccessful && response.body() != null) {
+
+                val data = response.body()!!
+
+                authPreferences.saveAuthData(
+                    accessToken = data.accessToken,
+                    refreshToken = data.refreshToken,
+                    userId = data.usuario.id,
+                    userName = data.usuario.nombreCompleto,
+                    userEmail = data.usuario.email
+                )
+
+                AuthResult.Success
+
+            } else {
+                AuthResult.Error(parsearErrorApi(response.errorBody()?.string()))
+            }
+
+        } catch (e: Exception) {
+            AuthResult.Error("Error de conexión.")
+        }
+    }
+
+    suspend fun logout() {
+
+        try {
+
+            val tokenParaBorrar = authPreferences.refreshToken.firstOrNull()
+
+            if (!tokenParaBorrar.isNullOrBlank()) {
+
+
+                val response = api.logout(RefreshTokenRequestDto(tokenParaBorrar))
+
+                //Backend no manda error con cuerpo como en los demás endpoints
+                if (!response.isSuccessful) {
+                    Log.e("AUTH_REPO", "Error en logout remoto: ${response.code()}")
+                }
+            }
+
+        } catch (e: Exception) {
+            Log.e("AUTH_REPO", "Fallo al llamar enpoint logout", e)
+
+        } finally {
+            authPreferences.clearAuthData()
+        }
     }
 
     //Función para leer el body con el error
