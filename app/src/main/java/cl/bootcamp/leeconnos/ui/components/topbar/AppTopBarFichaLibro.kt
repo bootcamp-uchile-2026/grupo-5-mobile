@@ -36,7 +36,6 @@ fun AppTopBarFichaLibro(
         actions = {
 
             //Colores hardcodeados para mantener estilo en modo claro y oscuro
-
             NavigationListaDeseados(
                 onNavigateTo = onDeseadosClick,
                 containerColor = Color.Black.copy(alpha = 0.4f),
