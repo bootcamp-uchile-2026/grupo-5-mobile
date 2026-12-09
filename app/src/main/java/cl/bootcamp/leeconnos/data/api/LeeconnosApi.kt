@@ -58,8 +58,26 @@ interface LeeconnosApi {
     //Libros
     @GET("libros")
     suspend fun getLibros(
+        @Query("q") query: String? = null,
+        @Query("genero") genero: String? = null,
+        @Query("autor") autor: String? = null,
+        @Query("autores") autores: List<String>? = null,
+        @Query("editorial") editorial: String? = null,
+        @Query("editoriales") editoriales: List<String>? = null,
+        @Query("subgenero") subgenero: String? = null,
+        @Query("subgeneros") subgeneros: List<String>? = null,
+        @Query("categoria") categoria: String? = null,
+        @Query("etiquetas") etiquetas: List<String>? = null,
+        @Query("enOferta") enOferta: Boolean? = null,
+        @Query("calificacionMin") calificacionMin: Float? = null,
+        @Query("formato") formato: String? = null,
+        @Query("estado") estado: String? = null,
+        @Query("precioMin") precioMin: Int? = null,
+        @Query("precioMax") precioMax: Int? = null,
+        @Query("enStock") enStock: Boolean? = null,
+        @Query("orden") orden: String? = "novedades",
         @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 6
+        @Query("limit") limit: Int = 12
     ): Response<LibrosPaginadosDto>
 
     //Carrito

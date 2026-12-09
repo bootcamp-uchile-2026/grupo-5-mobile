@@ -4,6 +4,7 @@ import cl.bootcamp.leeconnos.data.api.LeeconnosApi
 import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
+import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.local.database.LibroDao
 import cl.bootcamp.leeconnos.data.local.database.LibroEntity
@@ -274,6 +275,7 @@ class LibroRepository(
     }
 
 
+    //Libros
 
     suspend fun obtenerLibrosHome(page: Int = 1): Result<List<Libro>> {
 
@@ -296,6 +298,28 @@ class LibroRepository(
                 Result.failure(Exception("Verifica tu conexión a internet"))
             }
         }
+    }
+
+
+    suspend fun obtenerMasVendidos(limite: Int = 6): Response<LibrosPaginadosDto> {
+        return api.getLibros(
+            orden = "mas_vendidos",
+            limit = limite
+        )
+    }
+
+    suspend fun obtenerMasComentados(limite: Int = 6): Response<LibrosPaginadosDto> {
+        return api.getLibros(
+            orden = "mas_comentados",
+            limit = limite
+        )
+    }
+
+    suspend fun obtenerNovedades(limite: Int = 6): Response<LibrosPaginadosDto> {
+        return api.getLibros(
+            orden = "novedades",
+            limit = limite
+        )
     }
 
     private fun extraerMensajeError(response: Response<*>): String {
