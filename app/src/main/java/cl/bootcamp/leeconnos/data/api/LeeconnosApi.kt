@@ -10,6 +10,7 @@ import cl.bootcamp.leeconnos.data.api.dto.CrearDireccionRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.DireccionDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
+import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
 import cl.bootcamp.leeconnos.data.api.dto.RefreshTokenRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.RegistroRequestDto
 import retrofit2.Call
@@ -79,6 +80,11 @@ interface LeeconnosApi {
         @Query("page") page: Int = 1,
         @Query("limit") limit: Int = 12
     ): Response<LibrosPaginadosDto>
+
+    @GET("recomendaciones/destacadas")
+    suspend fun getRecomendacionesDestacadas(
+        @Query("limite") limite: Int = 10
+    ): Response<List<RecomendacionDto>>
 
     //Carrito
     @GET("carrito")

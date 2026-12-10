@@ -6,6 +6,7 @@ import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
+import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
 import cl.bootcamp.leeconnos.data.local.database.LibroDao
 import cl.bootcamp.leeconnos.data.local.database.LibroEntity
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClass
@@ -277,29 +278,9 @@ class LibroRepository(
 
     //Libros
 
-    suspend fun obtenerLibrosHome(page: Int = 1): Result<List<Libro>> {
-
-        return withContext(Dispatchers.IO) {
-
-            try {
-
-                val response = api.getLibros(page = page)
-
-                if (response.isSuccessful && response.body() != null) {
-
-                    val libros = response.body()!!.items.toDataClassList()
-                    Result.success(libros)
-
-                } else {
-                    Result.failure(Exception("Error HTTP: ${response.code()}"))
-                }
-
-            } catch (e: Exception) {
-                Result.failure(Exception("Verifica tu conexión a internet"))
-            }
-        }
+    suspend fun obtenerRecomnedacionesDestacadas(limite: Int = 10): Response<List<RecomendacionDto>> {
+        return api.getRecomendacionesDestacadas(limite)
     }
-
 
     suspend fun obtenerMasVendidos(limite: Int = 6): Response<LibrosPaginadosDto> {
         return api.getLibros(
