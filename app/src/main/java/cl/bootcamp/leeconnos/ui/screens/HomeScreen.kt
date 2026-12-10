@@ -17,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import cl.bootcamp.leeconnos.data.mapeadores.toDataClassList
+import cl.bootcamp.leeconnos.data.mapeadores.toRecomendacionDataClassList
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarDefault
 import cl.bootcamp.leeconnos.ui.components.BannerComunidad
 import cl.bootcamp.leeconnos.ui.components.carruseles.CarruselLibros
@@ -85,6 +87,7 @@ fun HomeScreen(
 
                 is HomeUiState.Loading -> {
 
+                    //TODO: Mejorar vista
                     item {
                         Text("Loading")
                     }
@@ -92,6 +95,7 @@ fun HomeScreen(
 
                 is HomeUiState.Error -> {
 
+                    //TODO: Mejorar vista
                     item {
                         Text("Error")
                     }
@@ -108,7 +112,7 @@ fun HomeScreen(
 
                         CarruselLibrosRecomendados(
                             titulo = "Recomendados de nuestros libreros",
-                            libros = recomendadosLibreros,
+                            libros = recomendadosLibreros.toRecomendacionDataClassList(),
                             onCardClick = { libro ->
                                 mainViewModel.seleccionarLibro(libro = libro)
                                 onNavigateTo(SecondaryRoutes.FichaLibro.route)

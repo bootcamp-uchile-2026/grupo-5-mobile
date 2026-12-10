@@ -1,6 +1,7 @@
 package cl.bootcamp.leeconnos.data.mapeadores
 
 import cl.bootcamp.leeconnos.data.api.dto.LibroDto
+import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
 import cl.bootcamp.leeconnos.data.local.database.LibroEntity
 import cl.bootcamp.leeconnos.data.modelos.Libro
 
@@ -77,6 +78,15 @@ fun LibroDto.toDataClass(): Libro {
         estaEnListaDeseados = false,
         cantidad = 1
     )
+}
+
+fun RecomendacionDto.toDataClass(): Libro {
+    return this.libro.toDataClass()
+}
+
+
+fun List<RecomendacionDto>.toRecomendacionDataClassList(): List<Libro> {
+    return this.map { it.toDataClass() }
 }
 
 fun List<LibroDto>.toDataClassList(): List<Libro> {
