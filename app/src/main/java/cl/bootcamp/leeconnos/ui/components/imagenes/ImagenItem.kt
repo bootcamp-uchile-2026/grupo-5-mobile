@@ -26,8 +26,7 @@ fun ImagenItem(
         contentDescription = "Foto del libro",
         contentScale = ContentScale.FillBounds,
         modifier = modifier
-            .clip(shape = MaterialTheme.shapes.small)
-            .aspectRatio(0.56f),
+            .clip(shape = MaterialTheme.shapes.small),
 
         placeholder = painterResource(id = R.drawable.fondo_transparente),
         error = painterResource(id = R.drawable.fondo_transparente)
