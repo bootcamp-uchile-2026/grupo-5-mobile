@@ -90,7 +90,7 @@ fun CarritoScreen(
                 Spacer(modifier = Modifier.height(24.dp))
             }
 
-            //Reemplazar luego con lista de libros
+
             items(itemsCarrito) { libro ->
 
                 ItemCarrito(

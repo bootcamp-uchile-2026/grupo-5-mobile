@@ -3,6 +3,7 @@ package cl.bootcamp.leeconnos.ui.components.carruseles
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -47,7 +48,8 @@ fun ItemCarrito(
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_basurero),
-                contentDescription = "Eliminar libro del carrito"
+                contentDescription = "Eliminar libro del carrito",
+                modifier = Modifier.size(24.dp)
             )
         }
     }

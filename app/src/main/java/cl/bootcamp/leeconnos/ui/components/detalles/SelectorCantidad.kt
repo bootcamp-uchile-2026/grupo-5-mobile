@@ -3,6 +3,7 @@ package cl.bootcamp.leeconnos.ui.components.detalles
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,13 +26,14 @@ fun SelectorCantidad(
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.Center,
         modifier = Modifier
             .border(
                 width = 1.dp,
-                color = MaterialTheme.colorScheme.onBackground,
-                shape = MaterialTheme.shapes.extraSmall
+                color = MaterialTheme.colorScheme.outline,
+                shape = MaterialTheme.shapes.small
             )
+            .padding(horizontal = 8.dp)
     ) {
 
         IconButton(
@@ -40,16 +42,15 @@ fun SelectorCantidad(
             }
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_minus),
-                contentDescription = "Disminuir cantidad",
-                modifier = Modifier.size(20.dp)
+                painter = painterResource(id = R.drawable.ic_minus_2),
+                contentDescription = "Disminuir cantidad"
             )
         }
 
         Text(
             text = "$cantidad",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Light
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
 
         IconButton(
@@ -58,9 +59,8 @@ fun SelectorCantidad(
             }
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_plus),
-                contentDescription = "Aumentar cantidad",
-                modifier = Modifier.size(20.dp)
+                painter = painterResource(id = R.drawable.ic_plus_2),
+                contentDescription = "Aumentar cantidad"
             )
         }
     }
