@@ -21,6 +21,7 @@ import cl.bootcamp.leeconnos.ui.components.botones.BotonPrincipal
 import cl.bootcamp.leeconnos.ui.components.detalles.DetalleSubtotalCompra
 import cl.bootcamp.leeconnos.ui.components.detalles.DetalleTotalCompra
 import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
+import cl.bootcamp.leeconnos.utils.formatoPesos
 
 @Composable
 fun BottomBarDetalleCarrito(
@@ -37,12 +38,12 @@ fun BottomBarDetalleCarrito(
 
         DetalleSubtotalCompra(
             concepto = "Ahorro",
-            valor = "$$ahorro"
+            valor = ahorro.formatoPesos()
         )
 
         DetalleTotalCompra(
             concepto = "Total a pagar",
-            valor = "$$total"
+            valor = total.formatoPesos()
         )
 
         BotonPrincipal(

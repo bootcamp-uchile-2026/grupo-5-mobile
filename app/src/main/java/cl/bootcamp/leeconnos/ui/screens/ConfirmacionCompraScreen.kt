@@ -58,6 +58,7 @@ import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoDirecciones
 import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoTarjeta
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarSimpleNavigation
 import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
+import cl.bootcamp.leeconnos.utils.formatoPesos
 import cl.bootcamp.leeconnos.viewmodel.CheckoutViewModel
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
 import cl.bootcamp.leeconnos.viewmodel.MetodoEntrega
@@ -154,7 +155,7 @@ fun ConfirmacionCompraScreen(
                     nombre = "Resumen",
                     resultado = {
                         Text(
-                            text = "(${itemsCarrito.size}) $${uiState.totalCompra}",
+                            text = "(${itemsCarrito.size}) ${uiState.totalCompra.formatoPesos()}",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(end = 8.dp)
@@ -265,24 +266,24 @@ fun ConfirmacionCompraScreen(
 
                 DetalleSubtotalCompra(
                     concepto = "Costo de productos",
-                    valor = "$subtotalCompra"
+                    valor = subtotalCompra.formatoPesos()
                 )
 
                 if (uiState.descuentoCupon > 0) {
                     DetalleSubtotalCompra(
                         concepto = "Descuento",
-                        valor = "$${uiState.descuentoCupon}"
+                        valor = uiState.descuentoCupon.formatoPesos()
                     )
                 }
 
                 DetalleSubtotalCompra(
                     concepto = "Despacho",
-                    valor = "$${uiState.costoDespacho}"
+                    valor = uiState.costoDespacho.formatoPesos()
                 )
 
                 DetalleTotalCompra(
                     concepto = "Total de la compra",
-                    valor = "$${uiState.totalCompra}"
+                    valor = uiState.totalCompra.formatoPesos()
                 )
             }
         }

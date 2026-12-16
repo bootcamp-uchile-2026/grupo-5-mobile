@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import cl.bootcamp.leeconnos.utils.formatoPesos
 
 @Composable
 fun DetalleItemLibro(
@@ -57,14 +58,14 @@ fun DetalleItemLibro(
             .padding(vertical = 12.dp)
     ){
         Text(
-            text = "$ $precio",
+            text = precio.formatoPesos(),
             style = MaterialTheme.typography.bodyLarge,
         )
 
         if(tieneOferta) {
 
             Text(
-                text = "$ $precioAnterior",
+                text = precioAnterior.formatoPesos(),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Light,
                 textDecoration = TextDecoration.LineThrough
