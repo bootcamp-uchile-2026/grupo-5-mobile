@@ -15,12 +15,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.ui.components.botones.BotonPrincipal
 import cl.bootcamp.leeconnos.ui.components.detalles.DetalleSubtotalCompra
 import cl.bootcamp.leeconnos.ui.components.detalles.DetalleTotalCompra
 import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
+import cl.bootcamp.leeconnos.utils.formatoPesos
 
 @Composable
 fun BottomBarDetalleCarrito(
@@ -37,12 +39,12 @@ fun BottomBarDetalleCarrito(
 
         DetalleSubtotalCompra(
             concepto = "Ahorro",
-            valor = "$$ahorro"
+            valor = "-${ahorro.formatoPesos()}"
         )
 
         DetalleTotalCompra(
             concepto = "Total a pagar",
-            valor = "$$total"
+            valor = total.formatoPesos()
         )
 
         BotonPrincipal(
@@ -52,7 +54,8 @@ fun BottomBarDetalleCarrito(
             onClick = {
                 onNavigateToCheckout(SecondaryRoutes.ConfirmacionCompra.route)
             },
-            textStyle = MaterialTheme.typography.bodyMedium,
+            textStyle = MaterialTheme.typography.bodyLarge,
+            textFontWeight = FontWeight.Bold,
             contentPadding = PaddingValues(vertical = 12.dp)
         )
     }

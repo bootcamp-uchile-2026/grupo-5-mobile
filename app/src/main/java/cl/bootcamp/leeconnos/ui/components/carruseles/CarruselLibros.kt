@@ -42,7 +42,6 @@ fun CarruselLibros(
                     onCardClick(libro)
                 },
                 onDeseadosClick = {
-
                     onDeseadosClick(libro, esDeseado)
                 }
             )

@@ -24,7 +24,7 @@ fun CantidadItems(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 24.dp, horizontal = 16.dp)
+            .padding(vertical = 8.dp, horizontal = 4.dp)
     ) {
 
         Icon(
@@ -34,7 +34,7 @@ fun CantidadItems(
 
         Text(
             text = "${cantidadItems()} Items",
-            style = MaterialTheme.typography.labelMedium
+            style = MaterialTheme.typography.bodySmall
         )
     }
 }

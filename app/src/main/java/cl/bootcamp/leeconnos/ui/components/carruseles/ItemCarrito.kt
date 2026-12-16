@@ -1,8 +1,13 @@
 package cl.bootcamp.leeconnos.ui.components.carruseles
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -26,16 +31,19 @@ fun ItemCarrito(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .height(IntrinsicSize.Min)
     ) {
 
         ImagenItem(
             imagen = libro.portadaUrl,
-            modifier = Modifier.weight(.3f)
+            modifier = Modifier
+                .width(103.dp)
+                .fillMaxHeight()
         )
 
         DetalleItemCarrito(
             libro = libro,
-            modifier = Modifier.weight(.6f),
+            modifier = Modifier.weight(1f),
             onIncrease = onIncrease,
             onDecrease = onDecrease
         )
@@ -47,7 +55,8 @@ fun ItemCarrito(
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_basurero),
-                contentDescription = "Eliminar libro del carrito"
+                contentDescription = "Eliminar libro del carrito",
+                modifier = Modifier.size(24.dp)
             )
         }
     }

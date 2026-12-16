@@ -15,6 +15,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.data.modelos.Libro
+import cl.bootcamp.leeconnos.utils.formatoPesos
 
 @Composable
 fun DetalleTarjetaLibro(
@@ -49,7 +50,7 @@ fun DetalleTarjetaLibro(
             modifier = Modifier.fillMaxWidth()
         ){
             Text(
-                text = "$ ${libro.precio}",
+                text = libro.precio.formatoPesos(),
                 style = MaterialTheme.typography.bodyMedium,
             )
 
@@ -71,7 +72,7 @@ fun DetalleTarjetaLibro(
         }
 
         Text(
-            text = if (libro.enOferta) "$ ${libro.precioAnterior}" else "",
+            text = if (libro.enOferta) libro.precioAnterior.formatoPesos() else "",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Light,
             textDecoration = TextDecoration.LineThrough

@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.data.modelos.Libro
 import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenResumenCompra
+import cl.bootcamp.leeconnos.utils.formatoPesos
 
 @Composable
 fun DetalleResumenCompra(
@@ -54,7 +55,7 @@ fun DetalleResumenCompra(
                 )
 
                 Text(
-                    text = "$${libro.precio}",
+                    text = libro.precio.formatoPesos(),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(.25f)
                 )
