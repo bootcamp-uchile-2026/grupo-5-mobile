@@ -125,10 +125,9 @@ fun CarritoScreen(
 
 
         AlertaConfirmacion(
-            titulo = "",
-            pregunta = "¿Seguro que quieres eliminar este artículo?",
-            textoBtnConfirmar = "Eliminar",
-            textoBtnCancelar = "Cancelar",
+            mensaje = "¿Seguro que quieres eliminar este artículo?",
+            textoBtnConfirmar = "Sí",
+            textoBtnCancelar = "No",
             onCancelar = {
                 libroAEliminar = null
             },
