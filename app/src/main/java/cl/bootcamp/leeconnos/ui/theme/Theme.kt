@@ -1,12 +1,16 @@
 package cl.bootcamp.leeconnos.ui.theme
 
+import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
 private val LightColorScheme = lightColorScheme(
     primary = brandPrimary,
@@ -114,6 +118,18 @@ fun LeeConNosTheme(
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
     val extendedColors = if (darkTheme) DarkExtendedColors else LightExtendedColors
+
+    //Esto es para que el color de los botones de navegación del sistema operativo se adapten al tema elegido
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as Activity).window
+            val controller = WindowCompat.getInsetsController(window, view)
+            controller.isAppearanceLightStatusBars = !darkTheme
+            controller.isAppearanceLightNavigationBars = !darkTheme
+        }
+    }
+
 
     //Esto para llamar a colores fuera del tema como los de info o success
     CompositionLocalProvider(LocalExtendedColors provides extendedColors) {
