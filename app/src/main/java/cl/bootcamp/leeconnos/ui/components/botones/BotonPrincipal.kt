@@ -70,7 +70,7 @@ fun BotonPrincipal(
                 Icon(
                     painter = painterResource(id = iconoDerecha),
                     contentDescription = null,
-                    modifier = Modifier.padding(end = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp)
                 )
             }
         }

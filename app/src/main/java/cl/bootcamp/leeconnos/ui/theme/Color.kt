@@ -57,6 +57,9 @@ val bgPrimaryWhite = Color(0xFFF6F6F6)
 val bgPrimaryWhiteAccent = Color(0xFFFFFFFF)
 val bgPrimaryDark = Color(0xFF141414)
 
+//Corazón Lista deseados
+val heartWishlist = Color(0xFFD92929)
+
 //elevation y surfaces
 object AppOpacidades {
     const val elevation30 = 0.30f
@@ -78,7 +81,8 @@ data class ExtendedColors(
     val infoContainer: Color,
     val onInfoContainer: Color,
 
-    val elevationBase: Color
+    val elevationBase: Color,
+    val wishlist_heart: Color
 )
 
 

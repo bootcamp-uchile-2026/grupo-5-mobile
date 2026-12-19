@@ -33,7 +33,7 @@ sealed class SecondaryRoutes(
 
     object ListaDeseados : SecondaryRoutes(
         route = "lista_deseados",
-        title = "Lista de deseados",
+        title = "Lista de deseos",
         icon = R.drawable.ic_corazon_deseados
     )
 
