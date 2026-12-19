@@ -20,8 +20,8 @@ fun CarruselLibrosRecomendados(
 ){
     Text(
         text = titulo,
-        style = MaterialTheme.typography.titleSmall,
-        modifier = Modifier.padding(bottom = 8.dp)
+        style = MaterialTheme.typography.bodySmall,
+        modifier = Modifier.padding(bottom = 24.dp)
     )
 
     LazyRow(

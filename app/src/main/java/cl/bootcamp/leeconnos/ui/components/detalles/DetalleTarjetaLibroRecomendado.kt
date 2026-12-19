@@ -16,17 +16,17 @@ fun DetalleTarjetaLibroRecomendado(
     titulo: String,
     autor: String,
     valoracion: Double,
-    cantidadOpiniones: Int
+    cantidadOpiniones: Int,
+    modifier: Modifier
 ) {
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier
+        modifier = modifier
             .padding(16.dp)
     ) {
         Text(
             text = titulo,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             minLines = 2,
             maxLines = 2,
@@ -37,7 +37,8 @@ fun DetalleTarjetaLibroRecomendado(
             text = autor,
             style = MaterialTheme.typography.labelSmall,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(bottom = 4.dp)
         )
 
         DetalleValoracionTarjetaLibro(

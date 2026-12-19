@@ -80,7 +80,7 @@ fun HomeScreen(
                     nombre = nombreUsuario
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(36.dp))
             }
 
             when (val estadoActual = estadoUi) {

@@ -31,9 +31,9 @@ fun DetalleValoracionTarjetaLibro(
 
         Text(
             text = "($cantidadOpiniones opiniones)",
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Light,
-            modifier = Modifier.padding(horizontal = 4.dp)
+            modifier = Modifier.padding(horizontal = 8.dp)
         )
     }
 }
