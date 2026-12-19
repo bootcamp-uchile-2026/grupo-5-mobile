@@ -6,9 +6,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import cl.bootcamp.leeconnos.R
-import cl.bootcamp.leeconnos.ui.theme.AppSecondaryFontFamily
 
 @Composable
 fun SeccionBienvenida(
@@ -20,19 +22,24 @@ fun SeccionBienvenida(
     ) {
 
         Text(
-            text = "Hola, $nombre",
+            text = buildAnnotatedString {
+                withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.onSurface)) {
+                    append("Hola, ")
+                }
+
+                withStyle(style = SpanStyle(
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold
+                )) {
+                    append(nombre)
+                }
+            },
             style = MaterialTheme.typography.bodyMedium
         )
 
         Text(
-            text = "Bienvenido a",
+            text = "Bienvenido",
             style = MaterialTheme.typography.bodyMedium
-        )
-
-        Text(
-            text = "Leeconnos",
-            style = MaterialTheme.typography.titleMedium,
-            fontFamily = AppSecondaryFontFamily
         )
     }
 }
