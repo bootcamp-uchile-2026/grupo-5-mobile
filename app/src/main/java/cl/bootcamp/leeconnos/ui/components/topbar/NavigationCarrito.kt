@@ -40,7 +40,8 @@ fun NavigationCarrito(
                     val texto = if (cantidad > 99) "99+" else cantidad.toString()
 
                     Text(
-                        text = texto
+                        text = texto,
+                        style = MaterialTheme.typography.labelSmall
                     )
                 }
             }

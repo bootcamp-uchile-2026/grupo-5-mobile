@@ -57,7 +57,9 @@ val LightExtendedColors = ExtendedColors(
     infoContainer = infoPrimaryLighter,
     onInfoContainer = infoPrimaryDark,
 
-    elevationBase = bgPrimaryDark
+    elevationBase = bgPrimaryDark,
+
+    wishlist_heart = heartWishlist
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -105,7 +107,9 @@ val DarkExtendedColors = ExtendedColors(
     infoContainer = infoPrimaryDark,
     onInfoContainer = infoPrimaryLighter,
 
-    elevationBase = bgPrimaryDark //o cambiarlo por Color.Black si no da buen contraste
+    elevationBase = bgPrimaryDark,
+
+    wishlist_heart = heartWishlist
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }
