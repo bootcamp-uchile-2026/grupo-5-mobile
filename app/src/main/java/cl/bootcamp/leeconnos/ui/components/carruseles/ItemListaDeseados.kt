@@ -57,7 +57,7 @@ fun ItemListaDeseados(
             Icon(
                 painter = painterResource(id = R.drawable.ic_heart),
                 contentDescription = "Eliminar libro de lista deseados",
-                tint = LocalExtendedColors.current.wishlist_heart,
+                tint = LocalExtendedColors.current.wishlistHeart,
                 modifier = Modifier.size(32.dp)
             )
         }

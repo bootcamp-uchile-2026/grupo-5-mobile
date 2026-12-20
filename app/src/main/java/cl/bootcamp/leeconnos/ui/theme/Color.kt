@@ -82,7 +82,11 @@ data class ExtendedColors(
     val onInfoContainer: Color,
 
     val elevationBase: Color,
-    val wishlist_heart: Color
+
+    val wishlistHeart: Color,
+
+    val bgBannerComunidad: Color,
+    val onBgBannerComunidad: Color
 )
 
 

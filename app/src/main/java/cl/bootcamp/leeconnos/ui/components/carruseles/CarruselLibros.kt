@@ -23,7 +23,7 @@ fun CarruselLibros(
     Text(
         text = titulo,
         style = MaterialTheme.typography.titleSmall,
-        modifier = Modifier.padding(bottom = 8.dp)
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
     )
 
     LazyRow(
