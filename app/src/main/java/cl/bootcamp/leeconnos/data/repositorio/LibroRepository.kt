@@ -4,6 +4,7 @@ import cl.bootcamp.leeconnos.data.api.LeeconnosApi
 import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
+import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
@@ -66,7 +67,7 @@ class LibroRepository(
                 } else {
                     //Respuesta fallida del servidor mostramos error
                     val mensajeError = extraerMensajeError(response)
-                    Result.failure(Exception("Error al sincronizar carrito"))
+                    Result.failure(Exception("Error al sincronizar carrito: $mensajeError"))
                 }
 
             } catch (e: Exception) {
@@ -301,6 +302,12 @@ class LibroRepository(
             orden = "novedades",
             limit = limite
         )
+    }
+
+    //Catálogo
+
+    suspend fun obtenerGruposCategorias(): Response<List<GrupoCategoriasDto>> {
+        return api.getCategorias()
     }
 
     private fun extraerMensajeError(response: Response<*>): String {
