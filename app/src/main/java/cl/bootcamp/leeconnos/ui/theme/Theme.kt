@@ -61,7 +61,9 @@ val LightExtendedColors = ExtendedColors(
 
     wishlistHeart = heartWishlist,
     bgBannerComunidad = brandPrimaryDark,
-    onBgBannerComunidad = bgPrimaryWhiteAccent
+    onBgBannerComunidad = bgPrimaryWhiteAccent,
+
+    bgIconoCerrarDialogoGeneros = bgIconoCerrarDialogoGeneros
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -114,7 +116,9 @@ val DarkExtendedColors = ExtendedColors(
     wishlistHeart = heartWishlist,
 
     bgBannerComunidad = brandPrimaryDark,
-    onBgBannerComunidad = bgPrimaryWhite
+    onBgBannerComunidad = bgPrimaryWhite,
+
+    bgIconoCerrarDialogoGeneros = brandPrimaryDark
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }
