@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -23,9 +24,8 @@ fun DetalleTarjetaLibro(
 ) {
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
-            .padding(16.dp)
+            .fillMaxWidth()
     ) {
         Text(
             text = libro.titulo,
@@ -34,7 +34,7 @@ fun DetalleTarjetaLibro(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
-                .padding(bottom = 4.dp)
+                .padding(start = 4.dp, top = 11.dp, end = 4.dp, bottom = 4.dp)
         )
 
         Text(
@@ -42,12 +42,16 @@ fun DetalleTarjetaLibro(
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Light,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .padding(bottom = 6.dp)
         )
 
         Row(
+            verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
         ){
             Text(
                 text = libro.precio.formatoPesos(),
@@ -66,7 +70,7 @@ fun DetalleTarjetaLibro(
                             color = MaterialTheme.colorScheme.error,
                             shape = MaterialTheme.shapes.extraSmall
                         )
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .padding(vertical = 2.dp, horizontal = 4.dp)
                 )
             }
         }

@@ -6,8 +6,10 @@ import java.util.Locale
 fun Int.formatoPesos(): String {
 
     val localeChile = Locale.forLanguageTag("es-CL")
-    val formato = NumberFormat.getCurrencyInstance(localeChile).apply {
+
+    val formato = NumberFormat.getNumberInstance(localeChile).apply {
         maximumFractionDigits = 0
     }
-    return formato.format(this)
+
+    return "$ ${formato.format(this)}"
 }

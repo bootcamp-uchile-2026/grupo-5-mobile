@@ -16,6 +16,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.R
+import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 
 @Composable
 fun BotonIconoDeseados(
@@ -33,7 +34,7 @@ fun BotonIconoDeseados(
             onClick()
         },
         modifier = modifier
-            .offset(x = (-8).dp, y = 8.dp)
+            .offset(x = (-8).dp, y = 16.dp)
             .clip(shape = MaterialTheme.shapes.extraLarge)
             .shadow(
                 elevation = 12.dp,
@@ -45,9 +46,9 @@ fun BotonIconoDeseados(
         )
     ) {
         Icon(
-            painter = if (estaEnListaDeseados) painterResource(R.drawable.ic_corazon_deseados_filled) else painterResource(R.drawable.ic_corazon_deseados),
+            painter = if (estaEnListaDeseados) painterResource(R.drawable.ic_heart) else painterResource(R.drawable.ic_corazon_deseados),
             contentDescription = "Ver lista de deseados",
-            tint = if(estaEnListaDeseados) Color(0xFFF86767) else tint,
+            tint = if(estaEnListaDeseados) LocalExtendedColors.current.wishlistHeart else tint,
             modifier = Modifier.size(iconSize)
         )
     }

@@ -21,11 +21,12 @@ fun CarruselLibrosRecomendados(
     Text(
         text = titulo,
         style = MaterialTheme.typography.bodySmall,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp)
+        modifier = Modifier.padding(start = 16.dp, bottom = 24.dp)
     )
 
     LazyRow(
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.padding(start = 16.dp)
     ) {
 
         items(libros) { libro ->
