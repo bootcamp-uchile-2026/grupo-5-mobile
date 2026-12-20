@@ -10,6 +10,7 @@ import cl.bootcamp.leeconnos.data.repositorio.DireccionRepository
 import cl.bootcamp.leeconnos.data.repositorio.LibroRepository
 import cl.bootcamp.leeconnos.data.repositorio.ThemeRepository
 import cl.bootcamp.leeconnos.viewmodel.CheckoutViewModel
+import cl.bootcamp.leeconnos.viewmodel.GenerosViewModel
 import cl.bootcamp.leeconnos.viewmodel.HomeViewModel
 import cl.bootcamp.leeconnos.viewmodel.LoginViewModel
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
@@ -129,6 +130,12 @@ val appModule = module {
         MiCuentaViewModel(
             authRepository = get(),
             themeRepository = get()
+        )
+    }
+
+    viewModel {
+        GenerosViewModel(
+            libroRepository = get()
         )
     }
 }
