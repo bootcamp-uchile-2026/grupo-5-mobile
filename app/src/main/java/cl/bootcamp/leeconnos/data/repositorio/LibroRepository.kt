@@ -1,5 +1,6 @@
 package cl.bootcamp.leeconnos.data.repositorio
 
+import android.util.Log
 import cl.bootcamp.leeconnos.data.api.LeeconnosApi
 import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
@@ -8,6 +9,8 @@ import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
+import cl.bootcamp.leeconnos.data.local.database.GeneroDao
+import cl.bootcamp.leeconnos.data.local.database.GeneroEntity
 import cl.bootcamp.leeconnos.data.local.database.LibroDao
 import cl.bootcamp.leeconnos.data.local.database.LibroEntity
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClass
@@ -25,7 +28,8 @@ enum class OperacionCantidad { SUMAR, RESTAR }
 
 class LibroRepository(
     private val api: LeeconnosApi,
-    private val libroDao: LibroDao
+    private val libroDao: LibroDao,
+    private val generoDao: GeneroDao
 ) {
 
     val deseados: Flow<List<Libro>> = libroDao.obtenerDeseados()
@@ -49,6 +53,7 @@ class LibroRepository(
     val carrito: Flow<List<Libro>> = libroDao.obtenerCarrito()
         .map { lista -> lista.map { it.toDataClass() } }
 
+    val generosPrincipales: Flow<List<GeneroEntity>> = generoDao.obtenerGeneros()
 
     //Sincroniza al entrar al carrito por si hay diferencia con el servidor
     suspend fun sincronizarCarrito(): Result<Unit> {
@@ -308,6 +313,37 @@ class LibroRepository(
 
     suspend fun obtenerGruposCategorias(): Response<List<GrupoCategoriasDto>> {
         return api.getCategorias()
+    }
+
+    suspend fun sincronizarGenerosPrincipales() {
+
+        try {
+
+            val response = api.getCategorias()
+
+            if (response.isSuccessful && response.body() != null) {
+
+                val todosLosGrupos = response.body()!!
+
+                //Son los primeros 5 ya que solo estos géneros principales muestra la app
+                val primeros5GenerosDto = todosLosGrupos
+                    .filter { it.tipo.uppercase() == "GENERO" }
+                    .take(5)
+
+                val generosEntities = primeros5GenerosDto.map { dto ->
+                    GeneroEntity(
+                        nombre = dto.grupo,
+                        tipo = dto.tipo,
+                        categoriasJson = Gson().toJson(dto.categorias)
+                    )
+                }
+
+                generoDao.sincronizarGeneros(generosEntities)
+            }
+
+        } catch (e: Exception) {
+            Log.e("LibroRepository", "Error sincronizando géneros", e)
+        }
     }
 
     private fun extraerMensajeError(response: Response<*>): String {

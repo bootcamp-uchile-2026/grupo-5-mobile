@@ -37,6 +37,9 @@ val appModule = module {
         get<AppDatabase>().direccionDao()
     }
 
+    single {
+        get<AppDatabase>().generoDao()
+    }
 
     //API
     single {
@@ -66,7 +69,8 @@ val appModule = module {
     single {
         LibroRepository(
             api = get(),
-            libroDao = get()
+            libroDao = get(),
+            generoDao = get()
         )
     }
 

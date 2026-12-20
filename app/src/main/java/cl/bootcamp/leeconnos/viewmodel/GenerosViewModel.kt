@@ -3,55 +3,49 @@ package cl.bootcamp.leeconnos.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
+import cl.bootcamp.leeconnos.data.local.database.GeneroEntity
 import cl.bootcamp.leeconnos.data.repositorio.LibroRepository
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 sealed class GenerosUiState {
     object Loading : GenerosUiState()
-    data class Success(val generosPrincipales: List<GrupoCategoriasDto>) : GenerosUiState()
-    data class Error(val mensaje: String) : GenerosUiState()
+    data class Success(val generosPrincipales: List<GeneroEntity>) : GenerosUiState()
 }
 
-data class GenerosViewModel(
+class GenerosViewModel(
     private val libroRepository: LibroRepository
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<GenerosUiState>(GenerosUiState.Loading)
-    val uiState: StateFlow<GenerosUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<GenerosUiState> = libroRepository.generosPrincipales
+        .map { listaGeneros ->
+            if (listaGeneros.isEmpty()) {
+                GenerosUiState.Loading
+
+            } else {
+                GenerosUiState.Success(listaGeneros)
+            }
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = GenerosUiState.Loading
+        )
 
     init {
-        cargarGeneros()
+        sincronizarGeneros()
     }
 
-    fun cargarGeneros() {
+    fun sincronizarGeneros() {
 
         viewModelScope.launch {
-
-            _uiState.value = GenerosUiState.Loading
-
-            try {
-                val response = libroRepository.obtenerGruposCategorias()
-
-                if (response.isSuccessful && response.body() != null) {
-
-                    val todosLosGrupos = response.body()!!
-
-                    val primeros5Generos = todosLosGrupos
-                        .filter { it.tipo.uppercase() == "GENERO" }
-                        .take(5) // Se obtienen solo los primeros 5 ya que son los que muestra el wireframe
-
-                    _uiState.value = GenerosUiState.Success(primeros5Generos)
-
-                } else {
-                    _uiState.value = GenerosUiState.Error("No se pudieron cargar los géneros.")
-                }
-
-            } catch (e: Exception) {
-                _uiState.value = GenerosUiState.Error("Error de conexión.")
-            }
+            libroRepository.sincronizarGenerosPrincipales()
         }
     }
 }

@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
+import cl.bootcamp.leeconnos.data.local.database.GeneroEntity
 import cl.bootcamp.leeconnos.ui.components.ItemGenero
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
 import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoGenero
@@ -51,7 +52,7 @@ fun GenerosScreen(
     val uiState by generosViewModel.uiState.collectAsState()
     val itemsCarrito by mainViewModel.itemsCarrito.collectAsState()
 
-    var grupoSeleccionado by remember { mutableStateOf<GrupoCategoriasDto?>(null) }
+    var grupoSeleccionado by remember { mutableStateOf<GeneroEntity?>(null) }
 
     Scaffold(
         topBar = {
@@ -95,13 +96,6 @@ fun GenerosScreen(
                     CircularProgressIndicator(modifier = Modifier.padding(top = 32.dp))
                 }
 
-                is GenerosUiState.Error -> {
-                    Text(
-                        text = "Error: ${estadoActual.mensaje}",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
-
                 is GenerosUiState.Success -> {
 
                     val generos = estadoActual.generosPrincipales
@@ -127,8 +121,8 @@ fun GenerosScreen(
                             val esUltimoImpar = (index == generos.lastIndex) && (generos.size % 2 != 0)
 
                             ItemGenero(
-                                imagen = obtenerImagerParaGenero(grupo.grupo),
-                                nombre = grupo.grupo,
+                                imagen = obtenerImagerParaGenero(grupo.nombre),
+                                nombre = grupo.nombre,
                                 ocupaDobleEspacio = esUltimoImpar,
                                 onClick = {
                                     grupoSeleccionado = grupo
@@ -148,9 +142,9 @@ fun GenerosScreen(
         ) {
 
             DialogoGenero(
-                nombreGenero = grupo.grupo,
-                imagenGenero = obtenerImagerParaGenero(grupo.grupo),
-                categorias = grupo.categorias.map { it.nombre },
+                nombreGenero = grupo.nombre,
+                imagenGenero = obtenerImagerParaGenero(grupo.nombre),
+                categorias = grupo.obtenerCategorias().map { it.nombre },
                 onDismiss = { grupoSeleccionado = null },
                 onCategoriaClick = { categoriaSeleccionada ->
                     grupoSeleccionado = null
