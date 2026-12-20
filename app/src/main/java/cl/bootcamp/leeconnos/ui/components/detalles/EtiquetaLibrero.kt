@@ -17,32 +17,31 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenEtiquetaLibrero
 
 @Composable
 fun EtiquetaLibrero(
     nombre: String,
-    foto: Int,
+    foto: String,
     modifier: Modifier
 ) {
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            //.align(Alignment.TopStart) viene en la llamada del padre
-            .offset(x = 4.dp, y = 4.dp)
+            .offset(x = 2.5.dp, y = 2.5.dp)
             .clip(shape = MaterialTheme.shapes.extraLarge)
-            .background(color = MaterialTheme.colorScheme.background)
-            .padding(vertical = 4.dp, horizontal = 8.dp)
+            .background(color = MaterialTheme.colorScheme.surface)
+            .padding(top = 2.dp, bottom = 2.dp, start = 2.dp, end = 8.dp)
     ) {
-        Image(
-            painter = painterResource(id = foto),
-            contentDescription = "Foto del librero",
-            contentScale = ContentScale.FillBounds,
-            modifier = Modifier
-                .size(24.dp)
-                .clip(MaterialTheme.shapes.extraLarge)
+
+        ImagenEtiquetaLibrero(
+            imagen = foto,
+            contentDescription = ""
         )
-        Spacer(modifier = Modifier.width(8.dp))
+
+        Spacer(modifier = Modifier.width(6.dp))
+
         Text(
             text = nombre,
             style = MaterialTheme.typography.labelSmall

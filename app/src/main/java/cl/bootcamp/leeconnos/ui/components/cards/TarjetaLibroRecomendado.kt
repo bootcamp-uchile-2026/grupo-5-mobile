@@ -2,6 +2,8 @@ package cl.bootcamp.leeconnos.ui.components.cards
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -14,7 +16,7 @@ import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.data.modelos.Libro
 import cl.bootcamp.leeconnos.ui.components.detalles.DetalleTarjetaLibroRecomendado
 import cl.bootcamp.leeconnos.ui.components.detalles.EtiquetaLibrero
-import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenTarjetaLibro
+import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenTarjetaLibroRecomendado
 
 @Composable
 fun TarjetaLibroRecomendado(
@@ -22,38 +24,42 @@ fun TarjetaLibroRecomendado(
     onCardClick: () -> Unit
 ){
 
-    Box(
-    ) {
+    Box {
 
         Card(
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                containerColor = MaterialTheme.colorScheme.surface,
                 contentColor = MaterialTheme.colorScheme.onSurface
             ),
-            shape = MaterialTheme.shapes.large,
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-            modifier = Modifier.width(180.dp),
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier
+                .width(155.dp)
+                .height(192.dp),
             onClick = { onCardClick() }
         ) {
-            Column {
+            Column(
+                modifier = Modifier.fillMaxWidth()
+            ) {
 
-                ImagenTarjetaLibro(
+                ImagenTarjetaLibroRecomendado(
                     imagen = libro.portadaUrl,
-                    contentDescription = libro.titulo
+                    contentDescription = libro.titulo,
+                    modifier = Modifier.weight(1f)
                 )
 
                 DetalleTarjetaLibroRecomendado(
                     titulo = libro.titulo,
                     autor = libro.autor,
                     valoracion = libro.calificacion,
-                    cantidadOpiniones = libro.cantidadOpiniones
+                    cantidadOpiniones = libro.cantidadOpiniones,
+                    modifier = Modifier.weight(1f)
                 )
             }
         }
 
         EtiquetaLibrero(
             nombre = "Gregorio S.",
-            foto = R.drawable.fondo_transparente,
+            foto = "",
             modifier = Modifier.align(Alignment.TopStart)
         )
     }

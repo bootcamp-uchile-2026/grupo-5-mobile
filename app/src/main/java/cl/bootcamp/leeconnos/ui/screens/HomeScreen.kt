@@ -72,7 +72,6 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues = paddingValues)
-                .padding(horizontal = 16.dp)
         ) {
 
             item {
@@ -80,7 +79,7 @@ fun HomeScreen(
                     nombre = nombreUsuario
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(36.dp))
             }
 
             when (val estadoActual = estadoUi) {
@@ -119,12 +118,16 @@ fun HomeScreen(
                             }
                         )
 
-                        Spacer(modifier = Modifier.height(64.dp))
+                        Spacer(modifier = Modifier.height(60.dp))
                     }
 
                     item {
 
-                        BannerComunidad()
+                        BannerComunidad(
+                            titulo = "Únete a nuestra comunidad lectora",
+                            descripcion = "Comparte reseñas y descubre recomendaciones de la comunidad",
+                            imagen = ""
+                        )
 
                         Spacer(modifier = Modifier.height(64.dp))
                     }

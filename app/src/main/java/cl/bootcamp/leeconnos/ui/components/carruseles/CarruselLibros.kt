@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.data.modelos.Libro
 import cl.bootcamp.leeconnos.ui.components.cards.TarjetaLibro
+import cl.bootcamp.leeconnos.ui.theme.AppSecondaryFontFamily
 
 @Composable
 fun CarruselLibros(
@@ -22,12 +23,14 @@ fun CarruselLibros(
 ){
     Text(
         text = titulo,
-        style = MaterialTheme.typography.titleSmall,
-        modifier = Modifier.padding(bottom = 8.dp)
+        style = MaterialTheme.typography.bodyMedium,
+        fontFamily = AppSecondaryFontFamily,
+        modifier = Modifier.padding(start = 16.dp, bottom = 24.dp)
     )
 
     LazyRow(
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.padding(start = 16.dp)
     ) {
 
         items(libros) { libro ->
