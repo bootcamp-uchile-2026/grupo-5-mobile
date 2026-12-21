@@ -26,6 +26,7 @@ fun DetalleTarjetaLibro(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 12.dp)
     ) {
         Text(
             text = libro.titulo,
@@ -34,7 +35,7 @@ fun DetalleTarjetaLibro(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
-                .padding(start = 4.dp, top = 11.dp, end = 4.dp, bottom = 4.dp)
+                .padding(bottom = 4.dp)
         )
 
         Text(

@@ -20,41 +20,38 @@ import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenTarjetaLibro
 fun TarjetaLibro(
     libro: Libro,
     onCardClick: () -> Unit,
-    onDeseadosClick: () -> Unit
-){
+    onDeseadosClick: () -> Unit,
+    modifier: Modifier
+) {
 
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.onSurface
-            ),
-            shape = MaterialTheme.shapes.large,
-            //elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-            modifier = Modifier
-                .width(156.dp)
-                .height(294.dp),
-            onClick = { onCardClick() }
-        ) {
-            Column {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ),
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier,
+        onClick = { onCardClick() }
+    ) {
+        Column {
 
-                Box {
-                    ImagenTarjetaLibro(
-                        imagen = libro.portadaUrl,
-                        contentDescription = "Titulo del libro",
-                        aspectRatio = 1f
-                    )
+            Box {
+                ImagenTarjetaLibro(
+                    imagen = libro.portadaUrl,
+                    contentDescription = "Titulo del libro",
+                    aspectRatio = 1f
+                )
 
-                    BotonIconoDeseados(
-                        modifier = Modifier.align(Alignment.BottomEnd),
-                        estaEnListaDeseados = libro.estaEnListaDeseados,
-                        onClick = onDeseadosClick
-                    )
-                }
-
-                DetalleTarjetaLibro(
-                    libro = libro
+                BotonIconoDeseados(
+                    modifier = Modifier.align(Alignment.BottomEnd),
+                    estaEnListaDeseados = libro.estaEnListaDeseados,
+                    onClick = onDeseadosClick
                 )
             }
-        }
 
+            DetalleTarjetaLibro(
+                libro = libro
+            )
+        }
     }
+}

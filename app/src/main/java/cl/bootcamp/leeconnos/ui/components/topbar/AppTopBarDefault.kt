@@ -20,7 +20,9 @@ fun AppTopBarDefault(
     placeHolderBuscador: String,
     onTextoBusquedaChange: (String) -> Unit = {},
     cantidadItems: () -> Int,
-    onNavigateTo: (String) -> Unit
+    onNavigateTo: (String) -> Unit,
+    onNavigateBack: () -> Unit = {},
+    navigationBack: Boolean = false
 ){
     //Búsqueda + Lista Deseados + Carrito
 
@@ -40,7 +42,16 @@ fun AppTopBarDefault(
             )
         },
 
+        navigationIcon = {
+            if (navigationBack) {
+                NavigationArrowBack(
+                    onNavigateBack = onNavigateBack
+                )
+            }
+        },
+
         actions = {
+
             NavigationListaDeseados(onNavigateTo)
             NavigationCarrito(
                 cantidadItems = cantidadItems,
