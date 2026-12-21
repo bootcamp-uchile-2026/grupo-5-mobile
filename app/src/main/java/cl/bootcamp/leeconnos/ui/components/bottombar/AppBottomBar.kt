@@ -23,7 +23,7 @@ fun AppBottomBar(
 
         ScreenRoutes.entries.forEach { pantalla ->
 
-            val estaSeleccionada = rutaActual == pantalla.route
+            val estaSeleccionada = rutaActual == pantalla.route || (pantalla == ScreenRoutes.GENEROS && rutaActual.contains("catalogo"))
 
             NavigationBarItem(
                 selected = estaSeleccionada,
@@ -44,7 +44,7 @@ fun AppBottomBar(
                     )
                 },
                 onClick = {
-                    if (rutaActual != pantalla.route) {
+                    if (!estaSeleccionada) {
                         onNavigateTo(pantalla.route)
                     }
                 }

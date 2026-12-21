@@ -9,6 +9,7 @@ import cl.bootcamp.leeconnos.data.repositorio.AuthRepository
 import cl.bootcamp.leeconnos.data.repositorio.DireccionRepository
 import cl.bootcamp.leeconnos.data.repositorio.LibroRepository
 import cl.bootcamp.leeconnos.data.repositorio.ThemeRepository
+import cl.bootcamp.leeconnos.viewmodel.CatalogoViewModel
 import cl.bootcamp.leeconnos.viewmodel.CheckoutViewModel
 import cl.bootcamp.leeconnos.viewmodel.GenerosViewModel
 import cl.bootcamp.leeconnos.viewmodel.HomeViewModel
@@ -140,6 +141,13 @@ val appModule = module {
     viewModel {
         GenerosViewModel(
             libroRepository = get()
+        )
+    }
+
+    viewModel {
+        CatalogoViewModel(
+            libroRepository = get(),
+            savedStateHandle = get() //Koin lo resuelve automáticamente
         )
     }
 }

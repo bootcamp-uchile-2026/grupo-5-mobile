@@ -311,10 +311,6 @@ class LibroRepository(
 
     //Catálogo
 
-    suspend fun obtenerGruposCategorias(): Response<List<GrupoCategoriasDto>> {
-        return api.getCategorias()
-    }
-
     suspend fun sincronizarGenerosPrincipales() {
 
         try {
@@ -344,6 +340,22 @@ class LibroRepository(
         } catch (e: Exception) {
             Log.e("LibroRepository", "Error sincronizando géneros", e)
         }
+    }
+
+    suspend fun obtenerLibrosPorGeneroYCategoria(genero: String, categoria: String, limite: Int = 12): Response<LibrosPaginadosDto> {
+
+        return api.getLibros(
+            genero = genero,
+            categoria = categoria,
+            limit = limite
+        )
+    }
+
+    suspend fun obtenerLibrosPorGenero(genero: String, limite: Int = 20): Response<LibrosPaginadosDto> {
+        return api.getLibros(
+            genero = genero,
+            limit = limite
+        )
     }
 
     private fun extraerMensajeError(response: Response<*>): String {

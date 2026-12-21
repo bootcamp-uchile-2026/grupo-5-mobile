@@ -47,7 +47,10 @@ fun LeeconnosApp(
 
     val onNavigateBottomBar: (String) -> Unit = { rutaDestino ->
 
-        navController.navigate(rutaDestino) {
+        val pantallaEnum = ScreenRoutes.entries.find { it.route == rutaDestino }
+        val rutaNavegacion = pantallaEnum?.graph ?: rutaDestino
+
+        navController.navigate(rutaNavegacion) {
 
             popUpTo(navController.graph.findStartDestination().id) {
                 saveState = true
@@ -72,7 +75,7 @@ fun LeeconnosApp(
         }
     }
 
-    val rutaInicial = if (estaLogueado == true) "graph_home" else "graph_login"
+    val rutaInicial = if (estaLogueado == true) ScreenRoutes.HOME.graph else "graph_login"
 
     NavHost(
         navController = navController,
@@ -85,15 +88,13 @@ fun LeeconnosApp(
             val rutaOrigen = initialState.destination.route ?: ""
             val rutaDestino = targetState.destination.route ?: ""
 
-            val indiceOrigen = ScreenRoutes.entries.indexOfFirst { it.route == rutaOrigen }
-            val indiceDestino = ScreenRoutes.entries.indexOfFirst { it.route == rutaDestino }
+            val esOrigenPrincipal = ScreenRoutes.entries.any { it.route == rutaOrigen } || rutaOrigen.contains("catalogo")
+            val esDestinoPrincipal = ScreenRoutes.entries.any { it.route == rutaDestino } || rutaDestino.contains("catalogo")
 
-            if (indiceOrigen != -1 && indiceDestino != -1) {
-
+            if (esOrigenPrincipal && esDestinoPrincipal) {
                 fadeIn(animationSpec = tween(300))
 
             } else {
-
                 slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left, tween(300))
             }
         },
@@ -103,10 +104,10 @@ fun LeeconnosApp(
             val rutaOrigen = initialState.destination.route ?: ""
             val rutaDestino = targetState.destination.route ?: ""
 
-            val indiceOrigen = ScreenRoutes.entries.indexOfFirst { it.route == rutaOrigen }
-            val indiceDestino = ScreenRoutes.entries.indexOfFirst { it.route == rutaDestino }
+            val esOrigenPrincipal = ScreenRoutes.entries.any { it.route == rutaOrigen } || rutaOrigen.contains("catalogo")
+            val esDestinoPrincipal = ScreenRoutes.entries.any { it.route == rutaDestino } || rutaDestino.contains("catalogo")
 
-            if (indiceOrigen != -1 && indiceDestino != -1) {
+            if (esOrigenPrincipal && esDestinoPrincipal) {
                 fadeOut(animationSpec = tween(300))
 
             } else {
@@ -131,7 +132,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = SecondaryRoutes.BienvenidaScreen.route,
-            route = "graph_login"
+            route = SecondaryRoutes.BienvenidaScreen.graph!! //No puede ser null ya que está hardcodeado en el enum
         ) {
 
             composable(SecondaryRoutes.BienvenidaScreen.route) {
@@ -182,7 +183,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = ScreenRoutes.HOME.route,
-            route = "graph_home"
+            route = ScreenRoutes.HOME.graph
         ) {
 
             composable(ScreenRoutes.HOME.route) {
@@ -198,29 +199,39 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = ScreenRoutes.GENEROS.route,
-            route = "graph_catalogo"
+            route = ScreenRoutes.GENEROS.graph
         ) {
             composable(ScreenRoutes.GENEROS.route) {
                 GenerosScreen(
                     mainViewModel = mainViewModel,
                     onNavigateBottomBar = onNavigateBottomBar,
-                    onNavigateTo = { categoria ->
-                        navController.navigate(SecondaryRoutes.Catalogo.route + "/$categoria")
+                    onNavigateTopBar = { destino ->
+                        navController.navigate(destino)
+                    },
+                    onNavigateToCatalogo = { parametros ->
+                        navController.navigate(SecondaryRoutes.Catalogo.route + "/$parametros")
                     }
                 )
             }
 
             composable(
-                route = SecondaryRoutes.Catalogo.route + "/{categoria}",
-                arguments = listOf(navArgument("categoria") { type = NavType.StringType})
+                route = SecondaryRoutes.Catalogo.route + "/{genero}/{categoria}",
+                arguments = listOf(
+                    navArgument("genero") { type = NavType.StringType },
+                    navArgument("categoria") { type = NavType.StringType }
+                )
 
             ) { backStackEntry ->
 
+                val genero = backStackEntry.arguments?.getString("genero") ?: ""
                 val categoria = backStackEntry.arguments?.getString("categoria") ?: ""
 
                 CatalogoScreen(
+                    mainViewModel = mainViewModel,
+                    genero = genero,
                     categoria = categoria,
                     onNavigateBack = { navController.popBackStack() },
+                    onNavigateBottomBar = onNavigateBottomBar,
                     onNavigateTo = { ruta ->
                         navController.navigate(ruta)
                     }
@@ -231,7 +242,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = SecondaryRoutes.Carrito.route,
-            route = "graph_carrito"
+            route = SecondaryRoutes.Carrito.graph!! //No puede ser null ya que está hardcodeado en el enum
         ) {
 
             composable(SecondaryRoutes.Carrito.route) {
@@ -263,7 +274,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = SecondaryRoutes.FichaLibro.route,
-            route = "graph_ficha_libro"
+            route = SecondaryRoutes.FichaLibro.graph!! //No puede ser null ya que está hardcodeado en el enum
         ) {
 
             composable(SecondaryRoutes.FichaLibro.route) {
@@ -284,7 +295,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = SecondaryRoutes.ConfirmacionCompra.route,
-            route = "graph_checkout"
+            route = SecondaryRoutes.ConfirmacionCompra.graph!! //No puede ser null ya que está hardcodeado en el enum
         ) {
 
 
@@ -369,7 +380,7 @@ fun LeeconnosApp(
         //Pendientes sin Wireframe
         navigation(
             startDestination = ScreenRoutes.DESCUBRE.route,
-            route = "graph_descubre"
+            route = ScreenRoutes.DESCUBRE.graph
         ) {
             composable(ScreenRoutes.DESCUBRE.route) {
                 DescubreScreen(
@@ -384,7 +395,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = ScreenRoutes.COMUNIDAD.route,
-            route = "graph_comunidad"
+            route = ScreenRoutes.COMUNIDAD.graph
         ) {
             composable(ScreenRoutes.COMUNIDAD.route) {
                 ComunidadScreen(
@@ -395,7 +406,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = ScreenRoutes.MI_CUENTA.route,
-            route = "graph_mi_cuenta"
+            route = ScreenRoutes.MI_CUENTA.graph
         ) {
 
             composable(ScreenRoutes.MI_CUENTA.route) {

@@ -2,7 +2,6 @@ package cl.bootcamp.leeconnos.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -27,14 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import cl.bootcamp.leeconnos.R
-import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
 import cl.bootcamp.leeconnos.data.local.database.GeneroEntity
 import cl.bootcamp.leeconnos.ui.components.ItemGenero
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
 import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoGenero
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarDefault
 import cl.bootcamp.leeconnos.ui.screens.screendata.ScreenRoutes
+import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
 import cl.bootcamp.leeconnos.ui.theme.AppSecondaryFontFamily
 import cl.bootcamp.leeconnos.utils.obtenerImagerParaGenero
 import cl.bootcamp.leeconnos.viewmodel.GenerosUiState
@@ -45,8 +42,9 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun GenerosScreen(
     mainViewModel: MainViewModel,
+    onNavigateTopBar: (String) -> Unit,
     onNavigateBottomBar: (String) -> Unit,
-    onNavigateTo: (String) -> Unit
+    onNavigateToCatalogo: (String) -> Unit
 ){
     val generosViewModel: GenerosViewModel = koinViewModel()
     val uiState by generosViewModel.uiState.collectAsState()
@@ -58,7 +56,7 @@ fun GenerosScreen(
         topBar = {
             AppTopBarDefault(
                 cantidadItems = { itemsCarrito.sumOf { it.cantidad } },
-                onNavigateTo = onNavigateTo,
+                onNavigateTo = onNavigateTopBar,
                 placeHolderBuscador = "Busca tu libro aquí"
             )
         },
@@ -147,9 +145,10 @@ fun GenerosScreen(
                 categorias = grupo.obtenerCategorias().map { it.nombre },
                 onDismiss = { grupoSeleccionado = null },
                 onCategoriaClick = { categoriaSeleccionada ->
+                    val genero = grupoSeleccionado?.nombre ?: ""
                     grupoSeleccionado = null
 
-                    onNavigateTo(categoriaSeleccionada)
+                    onNavigateToCatalogo("${genero}/${categoriaSeleccionada}")
                 }
             )
         }
