@@ -79,30 +79,5 @@ fun DetalleFichaLibro(
         HorizontalDivider(modifier = Modifier.padding(top = 12.dp, bottom = 14.dp))
 
         DetallesFichaLibro(libro = libro)
-
-        HorizontalDivider(modifier = Modifier.padding(top = 38.dp, bottom = 12.dp))
-
-        DesplegableFichaLibro(
-            texto = "Descripción",
-            contenidoDesplegable = {
-
-                Text(
-                    text = libro.descripcion,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Light
-                )
-            }
-        )
-
-        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
-
-        //TODO: Vienen con las reseñas, falta implementar endpoint
-        DesplegableFichaLibro(
-            texto = "Te recomendamos este libro porque..(${2} reseñas)",
-            contenidoDesplegable = {
-
-                ResenaLibrero()
-            }
-        )
     }
 }

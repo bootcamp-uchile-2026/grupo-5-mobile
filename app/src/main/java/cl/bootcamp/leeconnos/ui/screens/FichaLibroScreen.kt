@@ -12,19 +12,23 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.data.modelos.AutorResena
 import cl.bootcamp.leeconnos.data.modelos.Resena
+import cl.bootcamp.leeconnos.ui.components.ResenaLibrero
 import cl.bootcamp.leeconnos.ui.components.SeccionResenas
 import cl.bootcamp.leeconnos.ui.components.botones.BotonIconoDeseados
 import cl.bootcamp.leeconnos.ui.components.botones.BotonPrincipal
 import cl.bootcamp.leeconnos.ui.components.bottombar.BottomBarSecundario
+import cl.bootcamp.leeconnos.ui.components.desplegables.DesplegableFichaLibro
 import cl.bootcamp.leeconnos.ui.components.detalles.DetalleFichaLibro
 import cl.bootcamp.leeconnos.ui.components.detalles.RecomendacionVideo
 import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenFichaLibro
@@ -147,6 +151,36 @@ fun FichaLibroScreen(
                         )
 
                         Spacer(modifier = Modifier.height(32.dp))
+                    }
+
+                    item {
+                        HorizontalDivider(modifier = Modifier
+                            .padding(top = 38.dp, bottom = 12.dp)
+                            .padding(horizontal = 16.dp)
+                        )
+
+                        DesplegableFichaLibro(
+                            texto = "Descripción",
+                            contenidoDesplegable = {
+
+                                Text(
+                                    text = libroSeguro.descripcion,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Light
+                                )
+                            }
+                        )
+
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+
+                        //TODO: Vienen con las reseñas, falta implementar endpoint
+                        DesplegableFichaLibro(
+                            texto = "Te recomendamos este libro porque..(${2} reseñas)",
+                            contenidoDesplegable = {
+
+                                ResenaLibrero()
+                            }
+                        )
                     }
 
                     item {
