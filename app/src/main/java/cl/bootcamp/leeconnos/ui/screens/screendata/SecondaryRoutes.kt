@@ -5,13 +5,15 @@ import cl.bootcamp.leeconnos.R
 sealed class SecondaryRoutes(
     override val route: String,
     override val title: String,
-    override val icon: Int? = null
+    override val icon: Int? = null,
+    override val graph: String? = null
 ) : ScreenData {
 
     //LOGIN
     object BienvenidaScreen : SecondaryRoutes(
         route = "bienvenida",
-        title = "Bienvenida"
+        title = "Bienvenida",
+        graph = "graph_login"
     )
 
     object LoginScreen : SecondaryRoutes(
@@ -28,7 +30,8 @@ sealed class SecondaryRoutes(
     object Carrito : SecondaryRoutes(
         route = "carrito",
         title = "Mi carrito",
-        icon = R.drawable.ic_carrito
+        icon = R.drawable.ic_carrito,
+        graph = "graph_carrito"
     )
 
     object ListaDeseados : SecondaryRoutes(
@@ -46,7 +49,8 @@ sealed class SecondaryRoutes(
     // FICHA LIBRO [Flotante]
     object FichaLibro : SecondaryRoutes(
         route = "ficha_libro",
-        title = "Ficha del Libro"
+        title = "Ficha del Libro",
+        graph = "graph_ficha_libro"
     )
 
     // RESEÑAS [Anidada de FichaLibro]
@@ -58,7 +62,8 @@ sealed class SecondaryRoutes(
     // CHECKOUT [Anidada de Carrito]
     object ConfirmacionCompra : SecondaryRoutes(
         route = "confirmacion_compra",
-        title = "Confirmación compra"
+        title = "Confirmación compra",
+        graph = "graph_checkout"
     )
 
     object AgregarDireccion : SecondaryRoutes(

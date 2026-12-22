@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 
 @Composable
 fun DialogoGenero(
@@ -36,7 +37,7 @@ fun DialogoGenero(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(color = MaterialTheme.colorScheme.primary)
+                .background(color = LocalExtendedColors.current.bgBannerComunidad)
                 .padding(top = 16.dp)
         ) {
 
@@ -47,15 +48,13 @@ fun DialogoGenero(
                 onCerrarClick = onDismiss,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .padding(bottom = 16.dp)
+                    .padding(start = 16.dp, end = 10.dp, bottom = 16.dp)
             )
 
             LazyColumn (
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(color = MaterialTheme.colorScheme.background)
-                    .padding(vertical = 8.dp)
             ) {
 
                 items(categorias) { categoria ->
@@ -66,7 +65,7 @@ fun DialogoGenero(
                     )
 
                     if (categoria != categorias.last()) {
-                        HorizontalDivider(modifier = Modifier.height(8.dp))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                     }
                 }
             }

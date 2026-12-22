@@ -9,7 +9,9 @@ import cl.bootcamp.leeconnos.data.repositorio.AuthRepository
 import cl.bootcamp.leeconnos.data.repositorio.DireccionRepository
 import cl.bootcamp.leeconnos.data.repositorio.LibroRepository
 import cl.bootcamp.leeconnos.data.repositorio.ThemeRepository
+import cl.bootcamp.leeconnos.viewmodel.CatalogoViewModel
 import cl.bootcamp.leeconnos.viewmodel.CheckoutViewModel
+import cl.bootcamp.leeconnos.viewmodel.GenerosViewModel
 import cl.bootcamp.leeconnos.viewmodel.HomeViewModel
 import cl.bootcamp.leeconnos.viewmodel.LoginViewModel
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
@@ -36,6 +38,9 @@ val appModule = module {
         get<AppDatabase>().direccionDao()
     }
 
+    single {
+        get<AppDatabase>().generoDao()
+    }
 
     //API
     single {
@@ -65,7 +70,8 @@ val appModule = module {
     single {
         LibroRepository(
             api = get(),
-            libroDao = get()
+            libroDao = get(),
+            generoDao = get()
         )
     }
 
@@ -129,6 +135,19 @@ val appModule = module {
         MiCuentaViewModel(
             authRepository = get(),
             themeRepository = get()
+        )
+    }
+
+    viewModel {
+        GenerosViewModel(
+            libroRepository = get()
+        )
+    }
+
+    viewModel {
+        CatalogoViewModel(
+            libroRepository = get(),
+            savedStateHandle = get() //Koin lo resuelve automáticamente
         )
     }
 }

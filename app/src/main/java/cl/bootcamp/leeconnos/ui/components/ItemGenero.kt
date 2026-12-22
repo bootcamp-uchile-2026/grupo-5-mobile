@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,13 +28,12 @@ fun ItemGenero(
     onClick: () -> Unit
 ) {
 
-    val anchoItem = if (ocupaDobleEspacio) .35f else .7f
-
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .fillMaxWidth()
+            .width(104.dp)
+            .height(131.dp)
             .clickable { onClick() }
     ) {
 
@@ -41,15 +42,15 @@ fun ItemGenero(
             contentDescription = nombre,
             contentScale = ContentScale.Crop,
             modifier = Modifier
-                .fillMaxWidth(anchoItem)
-                .aspectRatio(1f)
-                .clip(shape = CircleShape),
+                .width(104.dp)
+                .height(104.dp)
+                .clip(shape = CircleShape)
         )
 
         Text(
             text = nombre,
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(top = 16.dp)
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(top = 13.dp)
         )
     }
 }

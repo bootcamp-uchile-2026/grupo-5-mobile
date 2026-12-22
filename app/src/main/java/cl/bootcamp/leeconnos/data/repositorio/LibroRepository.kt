@@ -1,17 +1,23 @@
 package cl.bootcamp.leeconnos.data.repositorio
 
+import android.util.Log
 import cl.bootcamp.leeconnos.data.api.LeeconnosApi
 import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
+import cl.bootcamp.leeconnos.data.api.dto.FiltrosDto
+import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
+import cl.bootcamp.leeconnos.data.local.database.GeneroDao
+import cl.bootcamp.leeconnos.data.local.database.GeneroEntity
 import cl.bootcamp.leeconnos.data.local.database.LibroDao
 import cl.bootcamp.leeconnos.data.local.database.LibroEntity
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClass
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClassList
 import cl.bootcamp.leeconnos.data.mapeadores.toEntity
+import cl.bootcamp.leeconnos.data.modelos.FiltrosCatalogo
 import cl.bootcamp.leeconnos.data.modelos.Libro
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
@@ -24,7 +30,8 @@ enum class OperacionCantidad { SUMAR, RESTAR }
 
 class LibroRepository(
     private val api: LeeconnosApi,
-    private val libroDao: LibroDao
+    private val libroDao: LibroDao,
+    private val generoDao: GeneroDao
 ) {
 
     val deseados: Flow<List<Libro>> = libroDao.obtenerDeseados()
@@ -48,6 +55,7 @@ class LibroRepository(
     val carrito: Flow<List<Libro>> = libroDao.obtenerCarrito()
         .map { lista -> lista.map { it.toDataClass() } }
 
+    val generosPrincipales: Flow<List<GeneroEntity>> = generoDao.obtenerGeneros()
 
     //Sincroniza al entrar al carrito por si hay diferencia con el servidor
     suspend fun sincronizarCarrito(): Result<Unit> {
@@ -66,7 +74,7 @@ class LibroRepository(
                 } else {
                     //Respuesta fallida del servidor mostramos error
                     val mensajeError = extraerMensajeError(response)
-                    Result.failure(Exception("Error al sincronizar carrito"))
+                    Result.failure(Exception("Error al sincronizar carrito: $mensajeError"))
                 }
 
             } catch (e: Exception) {
@@ -300,6 +308,68 @@ class LibroRepository(
         return api.getLibros(
             orden = "novedades",
             limit = limite
+        )
+    }
+
+    //Catálogo
+
+    suspend fun sincronizarGenerosPrincipales() {
+
+        try {
+
+            val response = api.getCategorias()
+
+            if (response.isSuccessful && response.body() != null) {
+
+                val todosLosGrupos = response.body()!!
+
+                //Son los primeros 5 ya que solo estos géneros principales muestra la app
+                val primeros5GenerosDto = todosLosGrupos
+                    .filter { it.tipo.uppercase() == "GENERO" }
+                    .take(5)
+
+                val generosEntities = primeros5GenerosDto.map { dto ->
+                    GeneroEntity(
+                        nombre = dto.grupo,
+                        tipo = dto.tipo,
+                        categoriasJson = Gson().toJson(dto.categorias)
+                    )
+                }
+
+                generoDao.sincronizarGeneros(generosEntities)
+            }
+
+        } catch (e: Exception) {
+            Log.e("LibroRepository", "Error sincronizando géneros", e)
+        }
+    }
+
+    suspend fun obtenerLibrosFiltrados(filtros: FiltrosCatalogo): Response<LibrosPaginadosDto> {
+        return api.getLibros(
+            query = filtros.query,
+            categoria = filtros.categoria,
+            subgeneros = filtros.subgeneros.ifEmpty { null },
+            editoriales = filtros.editoriales.ifEmpty { null },
+            autores = filtros.autores.ifEmpty { null },
+            etiquetas = filtros.etiquetas.ifEmpty { null },
+            precioMin = filtros.precioMin,
+            precioMax = filtros.precioMax,
+            enOferta = filtros.enOferta,
+            enStock = filtros.enStock,
+            formato = filtros.formato,
+            orden = filtros.orden,
+            page = filtros.page,
+            limit = filtros.limit
+        )
+    }
+
+    suspend fun obtenerFiltros(
+        categoria: String? = null,
+        query: String? = null
+    ): Response<FiltrosDto> {
+        return api.getFiltros(
+            query = query,
+            genero = categoria
         )
     }
 

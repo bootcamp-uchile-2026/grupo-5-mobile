@@ -2,7 +2,6 @@ package cl.bootcamp.leeconnos.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -10,7 +9,8 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -25,31 +25,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import cl.bootcamp.leeconnos.R
+import cl.bootcamp.leeconnos.data.local.database.GeneroEntity
 import cl.bootcamp.leeconnos.ui.components.ItemGenero
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
 import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoGenero
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarDefault
 import cl.bootcamp.leeconnos.ui.screens.screendata.ScreenRoutes
+import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
 import cl.bootcamp.leeconnos.ui.theme.AppSecondaryFontFamily
+import cl.bootcamp.leeconnos.utils.obtenerImagerParaGenero
+import cl.bootcamp.leeconnos.viewmodel.GenerosUiState
+import cl.bootcamp.leeconnos.viewmodel.GenerosViewModel
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun GenerosScreen(
     mainViewModel: MainViewModel,
+    onNavigateTopBar: (String) -> Unit,
     onNavigateBottomBar: (String) -> Unit,
-    onNavigateTo: (String) -> Unit
+    onNavigateToCatalogo: (String) -> Unit
 ){
+    val generosViewModel: GenerosViewModel = koinViewModel()
+    val uiState by generosViewModel.uiState.collectAsState()
     val itemsCarrito by mainViewModel.itemsCarrito.collectAsState()
 
-    //TODO: Cambiar por obtenerlos desde viewmodel
-    var mostrarDialogo by remember { mutableStateOf(false) }
+    var grupoSeleccionado by remember { mutableStateOf<GeneroEntity?>(null) }
 
     Scaffold(
         topBar = {
             AppTopBarDefault(
                 cantidadItems = { itemsCarrito.sumOf { it.cantidad } },
-                onNavigateTo = onNavigateTo,
+                onNavigateTo = onNavigateTopBar,
                 placeHolderBuscador = "Busca tu libro aquí"
             )
         },
@@ -65,10 +72,6 @@ fun GenerosScreen(
 
     ) { paddingValues ->
 
-        //TODO: Cambiar por obtenerlos desde viewmodel -> repositorio -> Room/API
-        val generosDummy = listOf("Ficción", "No Ficción", "Arte y Diseño", "Bienestar", "Negocios")
-        val imagenesDummy = listOf(R.drawable.genero_ficcion, R.drawable.genero_no_ficcion, R.drawable.genero_arte_y_diseno, R.drawable.genero_bienestar, R.drawable.genero_negocios)
-
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
@@ -82,56 +85,71 @@ fun GenerosScreen(
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 fontFamily = AppSecondaryFontFamily,
-                modifier = Modifier.padding(bottom = 24.dp)
+                modifier = Modifier.padding(bottom = 53.dp)
             )
 
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2), //Siempre como máximo 2 columnas
-                verticalArrangement = Arrangement.spacedBy(24.dp),
-                horizontalArrangement = Arrangement.Center,
-                modifier = Modifier
-                    .padding(vertical = 16.dp, horizontal = 16.dp)
-            ) {
+            when(val estadoActual = uiState) {
 
-                items(
-                    count = generosDummy.size,
-                    span = { index ->
+                is GenerosUiState.Loading -> {
+                    CircularProgressIndicator(modifier = Modifier.padding(top = 32.dp))
+                }
 
-                        val esUltimoImpar = (index == generosDummy.lastIndex) && (generosDummy.size % 2 != 0)
+                is GenerosUiState.Success -> {
 
-                        GridItemSpan(if (esUltimoImpar) 2 else 1)
+                    val generos = estadoActual.generosPrincipales
 
-                    }) { index ->
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(2), //Siempre como máximo 2 columnas
+                        verticalArrangement = Arrangement.spacedBy(18.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .padding(horizontal = 64.dp)
+                    ) {
 
-                    val esUltimoImpar = (index == generosDummy.lastIndex) && (generosDummy.size % 2 != 0)
+                        itemsIndexed(
+                            items = generos,
+                            span = { index, _ ->
 
-                    val genero = generosDummy[index]
+                                val esUltimoImpar = (index == generos.lastIndex) && (generos.size % 2 != 0)
 
-                    ItemGenero(
-                        imagen = imagenesDummy[index],
-                        nombre = genero,
-                        ocupaDobleEspacio = esUltimoImpar,
-                        onClick = {
-                            mostrarDialogo = !mostrarDialogo
+                                GridItemSpan(if (esUltimoImpar) 2 else 1)
+
+                            }) { index, grupo ->
+
+                            val esUltimoImpar = (index == generos.lastIndex) && (generos.size % 2 != 0)
+
+                            ItemGenero(
+                                imagen = obtenerImagerParaGenero(grupo.nombre),
+                                nombre = grupo.nombre,
+                                ocupaDobleEspacio = esUltimoImpar,
+                                onClick = {
+                                    grupoSeleccionado = grupo
+                                }
+                            )
                         }
-                    )
+                    }
                 }
             }
         }
     }
 
-    if (mostrarDialogo) {
+    grupoSeleccionado?.let { grupo ->
 
         Dialog(
-            onDismissRequest = { mostrarDialogo = false }
+            onDismissRequest = { grupoSeleccionado = null }
         ) {
 
             DialogoGenero(
-                nombreGenero = "Ficción",
-                imagenGenero = R.drawable.genero_ficcion,
-                categorias = listOf("categoria 1", "categoria 2", "categoria 3", "categoria 4"),
-                onDismiss = { mostrarDialogo = false },
-                onCategoriaClick = onNavigateTo
+                nombreGenero = grupo.nombre,
+                imagenGenero = obtenerImagerParaGenero(grupo.nombre),
+                categorias = grupo.obtenerCategorias().map { it.nombre },
+                onDismiss = { grupoSeleccionado = null },
+                onCategoriaClick = { categoriaSeleccionada ->
+                    val genero = grupoSeleccionado?.nombre ?: ""
+                    grupoSeleccionado = null
+
+                    onNavigateToCatalogo("${genero}/${categoriaSeleccionada}")
+                }
             )
         }
     }
