@@ -29,9 +29,8 @@ import cl.bootcamp.leeconnos.data.local.database.GeneroEntity
 import cl.bootcamp.leeconnos.ui.components.ItemGenero
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
 import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoGenero
-import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarDefault
+import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
 import cl.bootcamp.leeconnos.ui.screens.screendata.ScreenRoutes
-import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
 import cl.bootcamp.leeconnos.ui.theme.AppSecondaryFontFamily
 import cl.bootcamp.leeconnos.utils.obtenerImagerParaGenero
 import cl.bootcamp.leeconnos.viewmodel.GenerosUiState
@@ -54,10 +53,14 @@ fun GenerosScreen(
 
     Scaffold(
         topBar = {
-            AppTopBarDefault(
-                cantidadItems = { itemsCarrito.sumOf { it.cantidad } },
+
+            AppTopBarPrincipal(
+                navigationBack = false,
+                textoBusqueda = "",
+                placeHolderBuscador = "Busca tu libro aquí",
+                onTextoBusquedaChange = {},
                 onNavigateTo = onNavigateTopBar,
-                placeHolderBuscador = "Busca tu libro aquí"
+                cantidadItems = { itemsCarrito.sumOf { it.cantidad } },
             )
         },
 

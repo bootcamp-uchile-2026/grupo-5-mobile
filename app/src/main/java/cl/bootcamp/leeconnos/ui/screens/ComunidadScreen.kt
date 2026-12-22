@@ -8,7 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
-import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarSimple
+import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
 import cl.bootcamp.leeconnos.ui.screens.screendata.ScreenRoutes
 
 @Composable
@@ -18,7 +18,11 @@ fun ComunidadScreen(
 
     Scaffold(
         topBar = {
-            AppTopBarSimple(
+            AppTopBarPrincipal(
+                navigationBack = false,
+                buscador = false,
+                listaDeseados = false,
+                carrito = false,
                 titulo = ScreenRoutes.COMUNIDAD.title
             )
         },

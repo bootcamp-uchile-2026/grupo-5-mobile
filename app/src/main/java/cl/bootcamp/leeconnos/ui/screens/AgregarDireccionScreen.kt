@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -40,7 +41,7 @@ import cl.bootcamp.leeconnos.ui.components.bottombar.BottomBarSecundario
 import cl.bootcamp.leeconnos.ui.components.campostexto.CampoTexto
 import cl.bootcamp.leeconnos.ui.components.cards.TarjetaOpcionesEntrega
 import cl.bootcamp.leeconnos.ui.components.dropdown.DropdownBusquedaDireccion
-import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarSimpleNavigation
+import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
 import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
 import cl.bootcamp.leeconnos.viewmodel.CheckoutViewModel
 import kotlinx.coroutines.launch
@@ -146,10 +147,17 @@ fun AgregarDireccionScreen(
     Scaffold(
         topBar = {
 
-            AppTopBarSimpleNavigation(
-                titulo = SecondaryRoutes.AgregarDireccion.title,
-                onNavigateBack = onNavigateBack
-            )
+            Column {
+                AppTopBarPrincipal(
+                    onNavigateBack = onNavigateBack,
+                    titulo = SecondaryRoutes.AgregarDireccion.title,
+                    buscador = false,
+                    listaDeseados = false,
+                    carrito = false,
+                )
+
+                HorizontalDivider()
+            }
         },
 
         bottomBar = {

@@ -41,6 +41,7 @@ import cl.bootcamp.leeconnos.ui.components.detalles.DetalleFichaProducto
 import cl.bootcamp.leeconnos.ui.components.detalles.RecomendacionVideo
 import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenFichaLibro
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarFichaLibro
+import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
 
 @Composable
@@ -55,6 +56,28 @@ fun FichaLibroScreen(
     val itemsCarrito by mainViewModel.itemsCarrito.collectAsState()
 
     Scaffold(
+
+        topBar = {
+//            AppTopBarFichaLibro(
+//                modifier = Modifier
+//                    .align(Alignment.TopCenter),
+//                onNavigateBack = onNavigateBack,
+//                onDeseadosClick = { rutaListaDeseados ->
+//                    onNavigateTo(rutaListaDeseados)
+//                },
+//                cantidadItemsCarrito = { itemsCarrito.sumOf { it.cantidad } },
+//                onCarritoClick = { rutaCarrito ->
+//                    onNavigateTo(rutaCarrito)
+//                }
+//            )
+
+            AppTopBarPrincipal(
+                buscador = false,
+                cantidadItems = { itemsCarrito.sumOf { it.cantidad } },
+                onNavigateBack = onNavigateBack,
+                onNavigateTo = onNavigateTo
+            )
+        },
 
         bottomBar = {
 
@@ -76,7 +99,6 @@ fun FichaLibroScreen(
                 }
             )
         },
-
 
         ) { paddingValues ->
 
@@ -175,19 +197,6 @@ fun FichaLibroScreen(
                         )
                     }
                 }
-
-                AppTopBarFichaLibro(
-                    modifier = Modifier
-                        .align(Alignment.TopCenter),
-                    onNavigateBack = onNavigateBack,
-                    onDeseadosClick = { rutaListaDeseados ->
-                        onNavigateTo(rutaListaDeseados)
-                    },
-                    cantidadItemsCarrito = { itemsCarrito.sumOf { it.cantidad } },
-                    onCarritoClick = { rutaCarrito ->
-                        onNavigateTo(rutaCarrito)
-                    }
-                )
             }
         }
     }

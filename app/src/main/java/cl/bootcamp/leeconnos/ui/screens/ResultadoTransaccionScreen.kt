@@ -1,12 +1,16 @@
 package cl.bootcamp.leeconnos.ui.screens
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.ui.components.PlantillaResultadoTransaccion
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
+import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
+import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
 
 @Composable
 fun ResultadoTransaccionScreen(
@@ -16,11 +20,27 @@ fun ResultadoTransaccionScreen(
 ) {
 
     Scaffold(
+
+
+        topBar = {
+            Column {
+                AppTopBarPrincipal(
+                    navigationBack = false,
+                    titulo = SecondaryRoutes.ResultadoTransaccion.title,
+                    buscador = false,
+                    listaDeseados = false,
+                    carrito = false,
+                )
+
+                HorizontalDivider()
+            }
+        },
+
         bottomBar = {
 
             AppBottomBar(
-                rutaActual = TODO(),
-                onNavigateTo = TODO()
+                rutaActual = "",
+                onNavigateTo = {}
             ) 
         }
     ) { paddingValues ->
