@@ -48,7 +48,7 @@ class CatalogoViewModel(
             try {
 
                 val peticionCoincidenciaExacta = async { libroRepository.obtenerLibrosPorGeneroYCategoria(genero, categoria) }
-                val peticionCoincidenciaParcial = async { libroRepository.obtenerLibrosPorGenero(genero) }
+                val peticionCoincidenciaParcial = async { libroRepository.obtenerLibrosPorGenero(categoria) }
 
                 val respuestaExacta = peticionCoincidenciaExacta.await()
                 val respuestaParcial = peticionCoincidenciaParcial.await()
