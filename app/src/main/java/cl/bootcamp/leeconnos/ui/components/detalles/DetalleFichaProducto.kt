@@ -32,8 +32,7 @@ import cl.bootcamp.leeconnos.ui.components.desplegables.DesplegableDetalles
 
 @Composable
 fun DetalleFichaProducto(
-    libro: Libro,
-    //onBtnVisibleChange: (Boolean) -> Unit
+    libro: Libro
 ) {
 
     Column(
@@ -116,23 +115,6 @@ fun DetalleFichaProducto(
                         fontWeight = FontWeight.Bold
                     )
                 }
-
-                //TODO: Puede que no se haga la animación
-                //Variables para calcular el momento en el que desaparece el botón y se muestra el bottom bar
-//                val density = LocalDensity.current
-//                val umbralSuperiorPx = remember(density) { with(density) { 90.dp.toPx() } }
-//
-//                Button(
-//                    onClick = {},
-//                    modifier = Modifier
-//                        .onGloballyPositioned { coordinates ->
-//
-//                            val estaVisible = coordinates.boundsInRoot().top > umbralSuperiorPx
-//                            onBtnVisibleChange(estaVisible)
-//                        }
-//                ) {
-//                    Text("Carrito")
-//                }
             }
 
             CaracteristicaFichaProducto(

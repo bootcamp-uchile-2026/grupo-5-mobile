@@ -54,43 +54,31 @@ fun FichaLibroScreen(
     val listaItems by mainViewModel.itemsListaDeseados.collectAsState()
     val itemsCarrito by mainViewModel.itemsCarrito.collectAsState()
 
-    //Variable para manejar la animación del botón de agregar al carrito
-    //var mostrarEnBottomBar by remember { mutableStateOf(false) }
-
     Scaffold(
 
         bottomBar = {
 
-            //Animación para el bottom bar
-//            AnimatedVisibility(
-//                visible = mostrarEnBottomBar,
-//                enter = fadeIn(animationSpec = tween(durationMillis = 350)) + slideInVertically(animationSpec = tween(durationMillis = 350), initialOffsetY = { it }),
-//                exit = slideOutVertically(animationSpec = tween(durationMillis = 150), targetOffsetY = { it })
-//            ) {
+            BottomBarSecundario(
+                content = {
+                    BotonPrincipal(
+                        textoBtn = "Agregar al carrito",
+                        iconoIzquierda = R.drawable.ic_carrito,
+                        onClick = {
 
-                BottomBarSecundario(
-                    content = {
-                        BotonPrincipal(
-                            textoBtn = "Agregar al carrito",
-                            iconoIzquierda = R.drawable.ic_carrito,
-                            onClick = {
-
-                                if (libro != null) {
-                                    mainViewModel.agregarItemCarrito(libro!!)
-                                }
-                            },
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                            textStyle = MaterialTheme.typography.bodyMedium,
-                            contentPadding = PaddingValues(vertical = 12.dp)
-                        )
-                    }
-                )
-//            }
+                            if (libro != null) {
+                                mainViewModel.agregarItemCarrito(libro!!)
+                            }
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        textStyle = MaterialTheme.typography.bodyMedium,
+                        contentPadding = PaddingValues(vertical = 12.dp)
+                    )
+                }
+            )
         },
 
-        //contentWindowInsets = WindowInsets.systemBars
 
-    ) { paddingValues ->
+        ) { paddingValues ->
 
         Box(
             modifier = Modifier
@@ -146,9 +134,6 @@ fun FichaLibroScreen(
 
                         DetalleFichaProducto(
                             libro = libroSeguro,
-//                            onBtnVisibleChange = { estaVisible ->
-//                                mostrarEnBottomBar = !estaVisible
-//                            }
                         )
 
                         Spacer(modifier = Modifier.height(32.dp))
@@ -191,7 +176,7 @@ fun FichaLibroScreen(
                     }
                 }
 
-                AppTopBarFichaLibro (
+                AppTopBarFichaLibro(
                     modifier = Modifier
                         .align(Alignment.TopCenter),
                     onNavigateBack = onNavigateBack,
