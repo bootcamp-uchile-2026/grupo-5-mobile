@@ -1,5 +1,6 @@
 package cl.bootcamp.leeconnos.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,7 +22,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -30,6 +33,7 @@ import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.ui.components.SeccionFlitros
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
 import cl.bootcamp.leeconnos.ui.components.cards.TarjetaLibro
+import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoFiltros
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarDefault
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarSimple
 import cl.bootcamp.leeconnos.ui.screens.screendata.ScreenRoutes
@@ -52,8 +56,13 @@ fun CatalogoScreen(
     val catalogoViewModel: CatalogoViewModel = koinViewModel()
     val uiState by catalogoViewModel.uiState.collectAsState()
 
+    val filtrosDisponibles by catalogoViewModel.filtrosDisponibles.collectAsState()
+    val filtrosActivos by catalogoViewModel.filtrosActivos.collectAsState()
+
     val itemsCarrito by mainViewModel.itemsCarrito.collectAsState()
     val itemsDeseados by mainViewModel.itemsListaDeseados.collectAsState()
+
+    var mostrarDialogoFiltros by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -109,6 +118,7 @@ fun CatalogoScreen(
                         cantidadResultados = "${libros.size} resultados",
                         modifier = Modifier
                             .fillMaxWidth()
+                            .clickable { mostrarDialogoFiltros = true }
                             .padding(horizontal = 16.dp)
                             .padding(bottom = 16.dp)
                     )
@@ -148,5 +158,19 @@ fun CatalogoScreen(
                 }
             }
         }
+    }
+
+    if (mostrarDialogoFiltros) {
+        DialogoFiltros(
+            filtrosDisponibles = filtrosDisponibles,
+            filtrosActuales = filtrosActivos,
+            onDismiss = { mostrarDialogoFiltros = false },
+            onAplicar = { nuevosFiltros ->
+                catalogoViewModel.aplicarFiltros(nuevosFiltros)
+            },
+            onLimpiar = {
+                catalogoViewModel.limpiarFiltros()
+            }
+        )
     }
 }
