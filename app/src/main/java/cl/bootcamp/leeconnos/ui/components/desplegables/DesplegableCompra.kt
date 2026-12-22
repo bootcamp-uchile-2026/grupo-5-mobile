@@ -51,7 +51,7 @@ fun DesplegableCompra(
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { expandido = !expandido } // Aquí cambiamos el estado
+                .clickable { expandido = !expandido }
 
         ) {
 
@@ -81,7 +81,7 @@ fun DesplegableCompra(
                 Icon(
                     painter = painterResource(id = R.drawable.ic_arrow_down),
                     contentDescription = "Expandir detalles",
-                    modifier = Modifier.rotate(rotacionFlecha) // Aplicamos la rotación aquí
+                    modifier = Modifier.rotate(rotacionFlecha)
                 )
             }
         }
