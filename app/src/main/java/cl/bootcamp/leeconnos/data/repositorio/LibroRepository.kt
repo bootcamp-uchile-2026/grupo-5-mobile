@@ -5,6 +5,7 @@ import cl.bootcamp.leeconnos.data.api.LeeconnosApi
 import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
+import cl.bootcamp.leeconnos.data.api.dto.FiltrosDto
 import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
@@ -16,6 +17,7 @@ import cl.bootcamp.leeconnos.data.local.database.LibroEntity
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClass
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClassList
 import cl.bootcamp.leeconnos.data.mapeadores.toEntity
+import cl.bootcamp.leeconnos.data.modelos.FiltrosCatalogo
 import cl.bootcamp.leeconnos.data.modelos.Libro
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
@@ -342,19 +344,32 @@ class LibroRepository(
         }
     }
 
-    suspend fun obtenerLibrosPorGeneroYCategoria(genero: String, categoria: String, limite: Int = 12): Response<LibrosPaginadosDto> {
-
+    suspend fun obtenerLibrosFiltrados(filtros: FiltrosCatalogo): Response<LibrosPaginadosDto> {
         return api.getLibros(
-            genero = genero,
-            categoria = categoria,
-            limit = limite
+            query = filtros.query,
+            categoria = filtros.categoria,
+            subgeneros = filtros.subgeneros.ifEmpty { null },
+            editoriales = filtros.editoriales.ifEmpty { null },
+            autores = filtros.autores.ifEmpty { null },
+            etiquetas = filtros.etiquetas.ifEmpty { null },
+            precioMin = filtros.precioMin,
+            precioMax = filtros.precioMax,
+            enOferta = filtros.enOferta,
+            enStock = filtros.enStock,
+            formato = filtros.formato,
+            orden = filtros.orden,
+            page = filtros.page,
+            limit = filtros.limit
         )
     }
 
-    suspend fun obtenerLibrosPorGenero(genero: String, limite: Int = 20): Response<LibrosPaginadosDto> {
-        return api.getLibros(
-            genero = genero,
-            limit = limite
+    suspend fun obtenerFiltros(
+        categoria: String? = null,
+        query: String? = null
+    ): Response<FiltrosDto> {
+        return api.getFiltros(
+            query = query,
+            genero = categoria
         )
     }
 
