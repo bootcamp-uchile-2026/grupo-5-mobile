@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -123,6 +124,7 @@ fun FichaLibroScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .heightIn(max = 300.dp)
                         ) {
                             ImagenFichaLibro(
                                 imagen = libroSeguro.portadaUrl,
@@ -135,7 +137,7 @@ fun FichaLibroScreen(
                                     .padding(end = 16.dp, bottom = 16.dp),
                                 estaEnListaDeseados = esDeseado,
                                 buttonSize = 64.dp,
-                                iconSize = 36.dp,
+                                iconSize = 32.dp,
                                 onClick = {
 
                                     if (esDeseado) {
@@ -149,7 +151,7 @@ fun FichaLibroScreen(
                         }
 
 
-                        Spacer(modifier = Modifier.height(32.dp))
+                        Spacer(modifier = Modifier.height(68.dp))
                     }
 
                     item {

@@ -22,8 +22,7 @@ fun DetalleTituloAutor(
 
     Text(
         text = autor,
-        style = MaterialTheme.typography.labelMedium,
-        fontWeight = FontWeight.Light,
-        modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
+        style = MaterialTheme.typography.bodySmall,
+        fontWeight = FontWeight.Light
     )
 }
