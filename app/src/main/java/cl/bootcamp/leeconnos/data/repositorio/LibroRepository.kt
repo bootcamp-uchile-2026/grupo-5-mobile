@@ -6,16 +6,15 @@ import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
 import cl.bootcamp.leeconnos.data.api.dto.FiltrosDto
-import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
+import cl.bootcamp.leeconnos.data.api.dto.ResenasPaginadasDto
 import cl.bootcamp.leeconnos.data.local.database.GeneroDao
 import cl.bootcamp.leeconnos.data.local.database.GeneroEntity
 import cl.bootcamp.leeconnos.data.local.database.LibroDao
 import cl.bootcamp.leeconnos.data.local.database.LibroEntity
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClass
-import cl.bootcamp.leeconnos.data.mapeadores.toDataClassList
 import cl.bootcamp.leeconnos.data.mapeadores.toEntity
 import cl.bootcamp.leeconnos.data.modelos.FiltrosCatalogo
 import cl.bootcamp.leeconnos.data.modelos.Libro
@@ -370,6 +369,26 @@ class LibroRepository(
         return api.getFiltros(
             query = query,
             genero = categoria
+        )
+    }
+
+    //Reseñas
+    suspend fun obtenerResenasPorLibro(
+        libroId: String,
+        tipo: String? = null,
+        soloVerificadas: Boolean? = null,
+        orden: String = "recientes",
+        page: Int = 1,
+        limit: Int = 10
+    ): Response<ResenasPaginadasDto> {
+
+        return api.getResenasLibro(
+            libroId = libroId,
+            tipo = tipo,
+            soloVerificadas = soloVerificadas,
+            orden = orden,
+            page = page,
+            limit = limit
         )
     }
 

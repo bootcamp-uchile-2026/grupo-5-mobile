@@ -15,6 +15,7 @@ import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
 import cl.bootcamp.leeconnos.data.api.dto.RefreshTokenRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.RegistroRequestDto
+import cl.bootcamp.leeconnos.data.api.dto.ResenasPaginadasDto
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.Body
@@ -96,6 +97,17 @@ interface LeeconnosApi {
         @Query("q") query: String? = null,
         @Query("genero") genero: String? = null
     ): Response<FiltrosDto>
+
+    //Reseñas
+    @GET("libros/{libroId}/resenas")
+    suspend fun getResenasLibro(
+        @Path("libroId") libroId: String,
+        @Query("tipo") tipo: String? = null,
+        @Query("soloVerificadas") soloVerificadas: Boolean? = null,
+        @Query("orden") orden: String? = "recientes",
+        @Query("page") page: Int = 1,
+        @Query("limit") limit: Int = 10
+    ): Response<ResenasPaginadasDto>
 
     //Carrito
     @GET("carrito")

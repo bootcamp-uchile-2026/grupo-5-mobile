@@ -149,8 +149,6 @@ fun FichaLibroScreen(
                         DetalleFichaLibro(
                             libro = libroSeguro,
                         )
-
-                        Spacer(modifier = Modifier.height(32.dp))
                     }
 
                     item {
