@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -33,7 +34,9 @@ import cl.bootcamp.leeconnos.ui.components.detalles.DetalleFichaLibro
 import cl.bootcamp.leeconnos.ui.components.detalles.RecomendacionVideo
 import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenFichaLibro
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
+import cl.bootcamp.leeconnos.viewmodel.FichaLibroViewModel
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun FichaLibroScreen(
@@ -42,25 +45,25 @@ fun FichaLibroScreen(
     onNavigateBack: () -> Unit
 ) {
 
+    val fichaLibroViewModel: FichaLibroViewModel = koinViewModel()
+
+    val uiState by fichaLibroViewModel.uiState.collectAsState()
+    val filtroTipo by fichaLibroViewModel.filtroTipo.collectAsState()
+
     val libro by mainViewModel.libroSeleccionado.collectAsState()
     val listaItems by mainViewModel.itemsListaDeseados.collectAsState()
     val itemsCarrito by mainViewModel.itemsCarrito.collectAsState()
 
+    LaunchedEffect(libro?.id) {
+
+        libro?.id?.let { libroId ->
+            fichaLibroViewModel.cargarResenas(libroId = libroId, tipo = null)
+        }
+    }
+
     Scaffold(
 
         topBar = {
-//            AppTopBarFichaLibro(
-//                modifier = Modifier
-//                    .align(Alignment.TopCenter),
-//                onNavigateBack = onNavigateBack,
-//                onDeseadosClick = { rutaListaDeseados ->
-//                    onNavigateTo(rutaListaDeseados)
-//                },
-//                cantidadItemsCarrito = { itemsCarrito.sumOf { it.cantidad } },
-//                onCarritoClick = { rutaCarrito ->
-//                    onNavigateTo(rutaCarrito)
-//                }
-//            )
 
             AppTopBarPrincipal(
                 buscador = false,
@@ -173,26 +176,32 @@ fun FichaLibroScreen(
 
                         //TODO: Vienen con las reseñas, falta implementar endpoint
                         DesplegableFichaLibro(
-                            texto = "Te recomendamos este libro porque..(${2} reseñas)",
+                            texto = "Te recomendamos este libro porque..(${0} reseñas)",
                             contenidoDesplegable = {
 
                                 ResenaLibrero()
                             }
                         )
+
+                        HorizontalDivider(modifier = Modifier.padding(top = 48.dp, bottom = 34.dp))
                     }
 
                     item {
 
                         RecomendacionVideo(
                             mood = "oscuro, sensorial e inquietante",
-                            descripcion = "El perfume te mete en la mente de un personaje tan fascinante como perturbador. Una historia de obsesión, crimen y deseo, donde los olores tienen tanto peso como los propios personajes"
+                            mensajeResena = "El perfume te mete en la mente de un personaje tan fascinante como perturbador. Una historia de obsesión, crimen y deseo, donde los olores tienen tanto peso como los propios personajes"
                         )
 
-                        HorizontalDivider(modifier = Modifier.padding(vertical = 32.dp))
+                        HorizontalDivider(modifier = Modifier
+                            .padding(horizontal = 16.dp)
+                            .padding(top = 46.dp, bottom = 16.dp)
+                        )
                     }
 
                     item {
 
+                        //Falta esto a hifi y luego a implementar viewmodel
                         SeccionResenas(
                             resena = Resena(
                                 id = "1",
@@ -203,7 +212,7 @@ fun FichaLibroScreen(
                                     rol = "CLIENTE"
                                 ),
                                 tipo = "LECTOR",
-                                calificacion = 5.0,
+                                calificacion = 5,
                                 titulo = "",
                                 comentario = "Excelente libro, la película le hace honor a la historia original, recomendable.",
                                 verificada = true,

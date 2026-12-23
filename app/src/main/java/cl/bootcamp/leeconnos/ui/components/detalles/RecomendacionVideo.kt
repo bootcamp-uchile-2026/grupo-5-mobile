@@ -29,66 +29,67 @@ fun RecomendacionVideo(
     modifier: Modifier = Modifier,
     nombreLibrero: String = "Gregorio Samsa",
     mood: String,
-    descripcion: String
+    mensajeResena: String
 ) {
 
-    Card(
-        modifier = modifier
+    Column(
+        modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.inverseOnSurface //Gris claro
-        )
     ) {
+
         Column(
-            modifier = Modifier.padding(24.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp)
         ) {
             Text(
                 text = "Recomendación LeeConNos",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 4.dp)
             )
 
             Text(
                 text = "Por $nombreLibrero",
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Light,
+                modifier = Modifier.padding(bottom = 16.dp)
             )
+        }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(color = MaterialTheme.colorScheme.secondary)
+                .padding(horizontal = 32.dp)
+        ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(160.dp)
-                    .clip(MaterialTheme.shapes.large)
-                    .background(MaterialTheme.colorScheme.inverseSurface), //Gris oscuro
-                contentAlignment = Alignment.Center
-            ) {
-                //Mock hasta manejar url de videos desde el servidor
-                Icon(
-                    imageVector = Icons.Filled.PlayArrow,
-                    contentDescription = "Reproducir video",
-                    tint = Color.White,
-                    modifier = Modifier.size(64.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = "Mood: $mood",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = descripcion,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Light
+                    .height(163.dp)
+                    .background(
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = MaterialTheme.shapes.extraLarge
+                        )
             )
         }
+
+        Text(
+            text = "Mood: $mood",
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .padding(horizontal = 32.dp)
+                .padding(top = 24.dp, bottom = 12.dp)
+        )
+
+        Text(
+            text = mensajeResena,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Light,
+            modifier = Modifier
+                .padding(horizontal = 32.dp)
+        )
     }
 }

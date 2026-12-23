@@ -10,30 +10,49 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.ui.components.botones.BotonNavegacionSecundario
 import cl.bootcamp.leeconnos.ui.components.carruseles.CarruselResenas
+import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 
 @Composable
 fun SeccionResenas(
     resena: Resena,
     onNavigateTo: (String) -> Unit
-){
+) {
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxWidth()
     ) {
 
         EncabezadoValoracionResena(
-            resena = "${resena.calificacion}"
+            resena = "${resena.calificacion}.0"
         )
 
-        SubtituloValoracionResena()
+        Text(
+            text = "Favorito entre lectores", //No hay atributo para esto
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 12.dp),
+            color = MaterialTheme.colorScheme.primary
+        )
+
+        Text(
+            text = "Este libro está en el 5% de los mejores valorados según las reseñas de confiabilidad", //No hay atributo para esto
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+        )
+
 
         CarruselResenas(
             resena = resena
