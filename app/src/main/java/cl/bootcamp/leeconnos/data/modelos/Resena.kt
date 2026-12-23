@@ -5,7 +5,7 @@ data class Resena(
     val id: String,
     val autor: AutorResena,
     val tipo: String,
-    val calificacion: Double,
+    val calificacion: Int,
     val titulo: String,
     val comentario: String,
     val verificada: Boolean,
