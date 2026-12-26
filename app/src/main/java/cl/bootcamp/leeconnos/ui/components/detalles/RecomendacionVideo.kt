@@ -64,6 +64,7 @@ fun RecomendacionVideo(
                 .background(color = MaterialTheme.colorScheme.secondary)
                 .padding(horizontal = 32.dp)
         ) {
+            //Este box debería ser el video
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

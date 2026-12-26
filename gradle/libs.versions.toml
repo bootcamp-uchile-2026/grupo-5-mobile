@@ -27,6 +27,7 @@ koin = "4.2.2"
 credentials = "1.6.0"
 googleid = "1.2.1"
 facebookLogin = "19.0.1"
+youtubePlayer = "13.1.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -94,6 +95,9 @@ googleid = { group = "com.google.android.libraries.identity.googleid", name = "g
 
 #Facebook SDK
 facebook-login = { group = "com.facebook.android", name = "facebook-login", version.ref = "facebookLogin" }
+
+# Youtube player
+android-youtube-player = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", name = "core", version.ref = "youtubePlayer" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
