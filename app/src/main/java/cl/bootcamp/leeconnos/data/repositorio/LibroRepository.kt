@@ -6,6 +6,7 @@ import cl.bootcamp.leeconnos.data.api.dto.AgregarCarritoRequest
 import cl.bootcamp.leeconnos.data.api.dto.ApiErrorDto
 import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
 import cl.bootcamp.leeconnos.data.api.dto.FiltrosDto
+import cl.bootcamp.leeconnos.data.api.dto.LibroDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
@@ -341,6 +342,10 @@ class LibroRepository(
         } catch (e: Exception) {
             Log.e("LibroRepository", "Error sincronizando géneros", e)
         }
+    }
+
+    suspend fun obtenerLibroPorId(libroId: String): Response<LibroDto> {
+        return api.getLibroPorId(libroId)
     }
 
     suspend fun obtenerLibrosFiltrados(filtros: FiltrosCatalogo): Response<LibrosPaginadosDto> {

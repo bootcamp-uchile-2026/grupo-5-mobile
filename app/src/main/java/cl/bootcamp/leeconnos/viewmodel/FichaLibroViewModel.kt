@@ -4,73 +4,93 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cl.bootcamp.leeconnos.data.api.dto.ResumenResenasDto
 import cl.bootcamp.leeconnos.data.mapeadores.toDataClass
+import cl.bootcamp.leeconnos.data.modelos.Libro
 import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.data.repositorio.LibroRepository
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-sealed class ResenasUiState {
-    object Loading : ResenasUiState()
+sealed class FichaLibroUiState {
+    object Loading : FichaLibroUiState()
     data class Success(
+        val libro: Libro,
         val resenas: List<Resena>,
         val resumen: ResumenResenasDto?
-    ) : ResenasUiState()
-    data class Error(val mensaje: String) : ResenasUiState()
+    ) : FichaLibroUiState()
+    data class Error(val mensaje: String) : FichaLibroUiState()
 }
 
 class FichaLibroViewModel(
     private val libroRepository: LibroRepository
 ): ViewModel() {
 
-    private val _uiState = MutableStateFlow<ResenasUiState>(ResenasUiState.Loading)
-    val uiState: StateFlow<ResenasUiState> = _uiState.asStateFlow()
-
+    private val _uiState = MutableStateFlow<FichaLibroUiState>(FichaLibroUiState.Loading)
+    val uiState: StateFlow<FichaLibroUiState> = _uiState.asStateFlow()
     private var libroActualId: String? = null
 
     private val _filtroTipo = MutableStateFlow<String?>(null)
     val filtroTipo: StateFlow<String?> = _filtroTipo.asStateFlow()
 
-    fun cargarResenas(libroId: String, tipo: String? = null) {
+    fun cargarFicha(libroId: String, tipo: String? = null) {
 
         libroActualId = libroId
         _filtroTipo.value = tipo
 
         viewModelScope.launch {
 
-            _uiState.value = ResenasUiState.Loading
+            _uiState.value = FichaLibroUiState.Loading
 
             try {
+                val peticionLibro = async { libroRepository.obtenerLibroPorId(libroId) }
+                val peticionResenas = async {
 
-                val respuesta = libroRepository.obtenerResenasPorLibro(
-                    libroId = libroId,
-                    tipo = tipo,
-                    limit = 20
-                )
+                    libroRepository.obtenerResenasPorLibro(
+                        libroId = libroId,
+                        tipo = tipo,
+                        limit = 20
+                    )
+                }
 
-                if (respuesta.isSuccessful && respuesta.body() != null) {
+                val respuestaLibro = peticionLibro.await()
+                val respuestaResenas = peticionResenas.await()
 
-                    val datosPaginados = respuesta.body()!!
-                    val listaResenas = datosPaginados.items.map { it.toDataClass() }
+                if (respuestaLibro.isSuccessful && respuestaLibro.body() != null) {
 
-                    _uiState.value = ResenasUiState.Success(
+                    val libroMapeado = respuestaLibro.body()!!.toDataClass()
+
+                    val listaResenas = if (respuestaResenas.isSuccessful) {
+                        respuestaResenas.body()?.items?.map { it.toDataClass() } ?: emptyList()
+                    } else {
+                        emptyList()
+                    }
+
+                    val resumenResenas = if (respuestaResenas.isSuccessful) {
+                        respuestaResenas.body()?.resumen
+                    } else {
+                        null
+                    }
+
+                    _uiState.value = FichaLibroUiState.Success(
+                        libro = libroMapeado,
                         resenas = listaResenas,
-                        resumen = datosPaginados.resumen
+                        resumen = resumenResenas
                     )
 
                 } else {
-                    _uiState.value = ResenasUiState.Error("Hubo un problema al consultar las reseñas.")
+                    _uiState.value = FichaLibroUiState.Error("Hubo un problema al consultar las reseñas.")
                 }
 
             } catch (e: Exception) {
-                _uiState.value = ResenasUiState.Error("Error al cargar las reseñas de este libro.")
+                _uiState.value = FichaLibroUiState.Error("Error al cargar las reseñas de este libro.")
             }
         }
     }
 
     fun aplicarFiltro(tipo: String?) {
         val libroId = libroActualId ?: return
-        cargarResenas(libroId, tipo)
+        cargarFicha(libroId, tipo)
     }
 }

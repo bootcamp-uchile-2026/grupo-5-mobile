@@ -23,7 +23,8 @@ import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 
 @Composable
 fun SeccionResenas(
-    resena: Resena,
+    resenas: List<Resena>,
+    calificacion: String,
     cantidadResenas: Int,
     onNavigateTo: (String) -> Unit
 ) {
@@ -35,11 +36,11 @@ fun SeccionResenas(
     ) {
 
         EncabezadoValoracionResena(
-            resena = "${resena.calificacion.toDouble()}"
+            calificacion = calificacion
         )
 
         Text(
-            text = "Favorito entre lectores", //No hay atributo para esto
+            text = "Favorito entre lectores", //TODO: No hay atributo para esto
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
@@ -49,7 +50,7 @@ fun SeccionResenas(
         )
 
         Text(
-            text = "Este libro está en el 5% de los mejores valorados según las reseñas de confiabilidad", //No hay atributo para esto
+            text = "Este libro está en el 5% de los mejores valorados según las reseñas de confiabilidad", //TODO: No hay atributo para esto
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
             maxLines = 3,
@@ -60,47 +61,7 @@ fun SeccionResenas(
 
 
         CarruselResenas(
-            resenas = listOf(
-                Resena(
-                    id = "1",
-                    autor = AutorResena(
-                        id = "1",
-                        nombre = "Andrés H.",
-                        avatarUrl = "",
-                        rol = "CLIENTE"
-                    ),
-                    tipo = "LECTOR",
-                    calificacion = 5,
-                    titulo = "",
-                    comentario = "Al principio me costó engancharme, pero después la historia se pone buenísima. Tiene momentos bastante turbios y una atmósfera que te deja medio incómodo. Muy buen libro.",
-                    verificada = true,
-                    fecha = "",
-                    creadoEn = "",
-                    actualizadoEn = "",
-                    usuarioId = "",
-                    libroId = ""
-                ),
-
-                Resena(
-                    id = "1",
-                    autor = AutorResena(
-                        id = "1",
-                        nombre = "Andrés H.",
-                        avatarUrl = "",
-                        rol = "CLIENTE"
-                    ),
-                    tipo = "LECTOR",
-                    calificacion = 5,
-                    titulo = "",
-                    comentario = "Al principio me costó engancharme, pero después la historia se pone buenísima.",
-                    verificada = true,
-                    fecha = "",
-                    creadoEn = "",
-                    actualizadoEn = "",
-                    usuarioId = "",
-                    libroId = ""
-                )
-            )
+            resenas = resenas
         )
 
         Text(

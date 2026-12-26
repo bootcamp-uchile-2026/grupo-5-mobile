@@ -10,6 +10,7 @@ import cl.bootcamp.leeconnos.data.api.dto.CrearDireccionRequestDto
 import cl.bootcamp.leeconnos.data.api.dto.DireccionDto
 import cl.bootcamp.leeconnos.data.api.dto.FiltrosDto
 import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
+import cl.bootcamp.leeconnos.data.api.dto.LibroDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
@@ -83,6 +84,11 @@ interface LeeconnosApi {
         @Query("page") page: Int = 1,
         @Query("limit") limit: Int = 12
     ): Response<LibrosPaginadosDto>
+
+    @GET("libros/{id}")
+    suspend fun getLibroPorId(
+        @Path("id") libroId: String
+    ): Response<LibroDto>
 
     @GET("recomendaciones/destacadas")
     suspend fun getRecomendacionesDestacadas(

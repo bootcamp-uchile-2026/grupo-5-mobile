@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -12,18 +13,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.ui.components.detalles.EstrellasValoracion
 import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenEtiquetaLibrero
 
 @Composable
-fun ResenaLibrero() {
+fun ResenaLibrero(
+    resena: Resena
+) {
 
     Column (
         modifier = Modifier
             .fillMaxWidth()
     ) {
 
-        //TODO: Esto después es un foreach por cada reseña de librero + espacio vertical entre reseñas 64.dp
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -33,27 +36,27 @@ fun ResenaLibrero() {
         ) {
 
             ImagenEtiquetaLibrero(
-                imagen = "",
+                imagen = resena.autor.avatarUrl,
                 contentDescription = "",
                 tamanoImagen = 72.dp
             )
 
             Column {
                 Text(
-                    text = "Nombre Librero",
+                    text = resena.autor.nombre,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold
                 )
 
                 Text(
-                    text = "Localidad Librero",
+                    text = "Santiago, Chile", //TODO: Endpoint no trae localidad
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Light,
                     modifier = Modifier.padding(vertical = 4.dp)
                 )
 
                 Text(
-                    text = "Cantidad reseñas",
+                    text = "(56 reseñas)", //TODO: Endpoint no trae total de reseñas de x librero
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Light
                 )
@@ -61,14 +64,15 @@ fun ResenaLibrero() {
         }
 
         EstrellasValoracion(
-            valoracion = 0f,
+            valoracion = resena.calificacion.toFloat(),
             texto = "Hace 5 días",
             modifier = Modifier
+                .size(14.dp)
                 .padding(end = 4.dp)
         )
 
         Text(
-            text = "Reseña del Librero",
+            text = resena.comentario,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Light,
             modifier = Modifier.padding(top = 8.dp)

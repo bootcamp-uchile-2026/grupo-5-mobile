@@ -98,7 +98,7 @@ fun CarruselResenas(
                                 )
 
                                 Text(
-                                    text = "Hace 5 días", //TODO: Revisar
+                                    text = "Santiago, Chile", //TODO: Revisar porque no viene localidad
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Light,
                                     maxLines = 1,

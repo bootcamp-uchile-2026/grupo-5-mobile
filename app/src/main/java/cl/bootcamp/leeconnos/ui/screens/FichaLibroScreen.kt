@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -22,8 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.R
-import cl.bootcamp.leeconnos.data.modelos.AutorResena
-import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.ui.components.ResenaLibrero
 import cl.bootcamp.leeconnos.ui.components.SeccionResenas
 import cl.bootcamp.leeconnos.ui.components.botones.BotonIconoDeseados
@@ -34,6 +33,7 @@ import cl.bootcamp.leeconnos.ui.components.detalles.DetalleFichaLibro
 import cl.bootcamp.leeconnos.ui.components.detalles.RecomendacionVideo
 import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenFichaLibro
 import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
+import cl.bootcamp.leeconnos.viewmodel.FichaLibroUiState
 import cl.bootcamp.leeconnos.viewmodel.FichaLibroViewModel
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -57,7 +57,7 @@ fun FichaLibroScreen(
     LaunchedEffect(libro?.id) {
 
         libro?.id?.let { libroId ->
-            fichaLibroViewModel.cargarResenas(libroId = libroId, tipo = null)
+            fichaLibroViewModel.cargarFicha(libroId = libroId, tipo = null)
         }
     }
 
@@ -102,129 +102,128 @@ fun FichaLibroScreen(
                 .padding(paddingValues)
         ) {
 
-            libro?.let { libroSeguro ->
+            when (val estado = uiState) {
+                is FichaLibroUiState.Loading -> CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                is FichaLibroUiState.Error -> Text(estado.mensaje)
 
-                val esDeseado = listaItems.any { it.id == libroSeguro.id }
+                is FichaLibroUiState.Success -> {
 
-                LazyColumn(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .fillMaxSize(),
-                ) {
+                    val libro = estado.libro
+                    val resenasLibreros = estado.resenas.filter { it.tipo == "LIBRERO" }
+                    val resenasLectores = estado.resenas.filter { it.tipo == "LECTOR" }
+                    val resumen = estado.resumen
 
-                    item {
 
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(max = 300.dp)
-                        ) {
-                            ImagenFichaLibro(
-                                imagen = libroSeguro.portadaUrl,
-                                contentDescription = libroSeguro.titulo
-                            )
+                    val esDeseado = listaItems.any { it.id == libro.id }
 
-                            BotonIconoDeseados(
+                    LazyColumn(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .fillMaxSize(),
+                    ) {
+
+                        item {
+
+                            Box(
                                 modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(end = 16.dp, bottom = 16.dp),
-                                estaEnListaDeseados = esDeseado,
-                                buttonSize = 64.dp,
-                                iconSize = 32.dp,
-                                onClick = {
+                                    .fillMaxWidth()
+                                    .heightIn(max = 300.dp)
+                            ) {
+                                ImagenFichaLibro(
+                                    imagen = libro.portadaUrl,
+                                    contentDescription = libro.titulo
+                                )
 
-                                    if (esDeseado) {
-                                        mainViewModel.eliminarItemListaDeseados(libroSeguro.id)
+                                BotonIconoDeseados(
+                                    modifier = Modifier
+                                        .align(Alignment.BottomEnd)
+                                        .padding(end = 16.dp, bottom = 16.dp),
+                                    estaEnListaDeseados = esDeseado,
+                                    buttonSize = 64.dp,
+                                    iconSize = 32.dp,
+                                    onClick = {
 
-                                    } else {
-                                        mainViewModel.agregarItemListaDeseados(libroSeguro)
+                                        if (esDeseado) {
+                                            mainViewModel.eliminarItemListaDeseados(libro.id)
+
+                                        } else {
+                                            mainViewModel.agregarItemListaDeseados(libro)
+                                        }
                                     }
-                                }
+                                )
+                            }
+
+
+                            Spacer(modifier = Modifier.height(68.dp))
+                        }
+
+                        item {
+
+                            DetalleFichaLibro(
+                                libro = libro,
                             )
                         }
 
+                        item {
+                            HorizontalDivider(modifier = Modifier
+                                .padding(top = 38.dp, bottom = 12.dp)
+                                .padding(horizontal = 16.dp)
+                            )
 
-                        Spacer(modifier = Modifier.height(68.dp))
-                    }
+                            DesplegableFichaLibro(
+                                texto = "Descripción",
+                                activoPorDefecto = true,
+                                contenidoDesplegable = {
 
-                    item {
+                                    Text(
+                                        text = libro.descripcion,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.Light
+                                    )
+                                }
+                            )
 
-                        DetalleFichaLibro(
-                            libro = libroSeguro,
-                        )
-                    }
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+                        }
 
-                    item {
-                        HorizontalDivider(modifier = Modifier
-                            .padding(top = 38.dp, bottom = 12.dp)
-                            .padding(horizontal = 16.dp)
-                        )
+                        item {
 
-                        DesplegableFichaLibro(
-                            texto = "Descripción",
-                            contenidoDesplegable = {
+                            DesplegableFichaLibro(
+                                texto = "Te recomendamos este libro porque..(${resenasLibreros.size} reseñas)",
+                                activoPorDefecto = true,
+                                contenidoDesplegable = {
 
-                                Text(
-                                    text = libroSeguro.descripcion,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Light
-                                )
-                            }
-                        )
+                                    resenasLibreros.forEach { resenaLibrero ->
+                                        ResenaLibrero(
+                                            resena = resenaLibrero
+                                        )
+                                    }
+                                }
+                            )
 
-                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 34.dp))
+                        }
 
-                        //TODO: Vienen con las reseñas, falta implementar endpoint
-                        DesplegableFichaLibro(
-                            texto = "Te recomendamos este libro porque..(${0} reseñas)",
-                            contenidoDesplegable = {
+                        item {
+                            RecomendacionVideo(
+                                mood = "oscuro, sensorial e inquietante",
+                                mensajeResena = "El perfume te mete en la mente de un personaje tan fascinante como perturbador. Una historia de obsesión, crimen y deseo, donde los olores tienen tanto peso como los propios personajes"
+                            )
 
-                                ResenaLibrero()
-                            }
-                        )
+                            HorizontalDivider(modifier = Modifier
+                                .padding(horizontal = 16.dp)
+                                .padding(top = 46.dp, bottom = 16.dp)
+                            )
+                        }
 
-                        HorizontalDivider(modifier = Modifier.padding(vertical = 34.dp))
-                    }
-
-                    item {
-
-                        RecomendacionVideo(
-                            mood = "oscuro, sensorial e inquietante",
-                            mensajeResena = "El perfume te mete en la mente de un personaje tan fascinante como perturbador. Una historia de obsesión, crimen y deseo, donde los olores tienen tanto peso como los propios personajes"
-                        )
-
-                        HorizontalDivider(modifier = Modifier
-                            .padding(horizontal = 16.dp)
-                            .padding(top = 46.dp, bottom = 16.dp)
-                        )
-                    }
-
-                    item {
-
-                        //Falta esto a hifi y luego a implementar viewmodel
-                        SeccionResenas(
-                            resena = Resena(
-                                id = "1",
-                                autor = AutorResena(
-                                    id = "1",
-                                    nombre = "Daniela S.",
-                                    avatarUrl = "",
-                                    rol = "CLIENTE"
-                                ),
-                                tipo = "LECTOR",
-                                calificacion = 5,
-                                titulo = "",
-                                comentario = "Excelente libro, la película le hace honor a la historia original, recomendable.",
-                                verificada = true,
-                                fecha = "",
-                                creadoEn = "",
-                                actualizadoEn = "",
-                                usuarioId = "",
-                                libroId = ""
-                            ),
-                            onNavigateTo = onNavigateTo,
-                            cantidadResenas = 34
-                        )
+                        item {
+                            SeccionResenas(
+                                resenas = resenasLectores,
+                                calificacion = "${libro.calificacion.toFloat()}",
+                                cantidadResenas = resumen?.cantidad ?: 0,
+                                onNavigateTo = onNavigateTo,
+                            )
+                        }
                     }
                 }
             }

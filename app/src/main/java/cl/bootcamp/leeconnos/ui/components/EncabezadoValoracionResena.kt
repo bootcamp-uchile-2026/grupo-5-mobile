@@ -23,7 +23,7 @@ import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 
 @Composable
 fun EncabezadoValoracionResena(
-    resena: String
+    calificacion: String
 ){
 
     Row(
@@ -43,7 +43,7 @@ fun EncabezadoValoracionResena(
         )
 
         TextoCalificacionResenaGradiente(
-            resena = resena
+            resena = calificacion
         )
 
         Image(

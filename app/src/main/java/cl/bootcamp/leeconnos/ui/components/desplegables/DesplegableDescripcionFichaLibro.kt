@@ -27,10 +27,11 @@ import cl.bootcamp.leeconnos.R
 @Composable
 fun DesplegableFichaLibro(
     texto: String,
+    activoPorDefecto: Boolean = false,
     contenidoDesplegable: @Composable () -> Unit
 ) {
 
-    var expandido by remember { mutableStateOf(false) }
+    var expandido by remember { mutableStateOf(activoPorDefecto) }
 
     val rotacionFlecha by animateFloatAsState(
         targetValue = if (expandido) 180f else 0f,
