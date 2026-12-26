@@ -183,7 +183,7 @@ fun FichaLibroScreen(
                             }
                         )
 
-                        HorizontalDivider(modifier = Modifier.padding(top = 48.dp, bottom = 34.dp))
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 34.dp))
                     }
 
                     item {
@@ -222,7 +222,8 @@ fun FichaLibroScreen(
                                 usuarioId = "",
                                 libroId = ""
                             ),
-                            onNavigateTo = onNavigateTo
+                            onNavigateTo = onNavigateTo,
+                            cantidadResenas = 34
                         )
                     }
                 }

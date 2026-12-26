@@ -1,5 +1,6 @@
 package cl.bootcamp.leeconnos.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import cl.bootcamp.leeconnos.data.modelos.AutorResena
 import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.ui.components.botones.BotonNavegacionSecundario
 import cl.bootcamp.leeconnos.ui.components.carruseles.CarruselResenas
@@ -22,6 +24,7 @@ import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 @Composable
 fun SeccionResenas(
     resena: Resena,
+    cantidadResenas: Int,
     onNavigateTo: (String) -> Unit
 ) {
 
@@ -32,7 +35,7 @@ fun SeccionResenas(
     ) {
 
         EncabezadoValoracionResena(
-            resena = "${resena.calificacion}.0"
+            resena = "${resena.calificacion.toDouble()}"
         )
 
         Text(
@@ -49,26 +52,73 @@ fun SeccionResenas(
             text = "Este libro está en el 5% de los mejores valorados según las reseñas de confiabilidad", //No hay atributo para esto
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
+            maxLines = 3,
             modifier = Modifier
                 .padding(horizontal = 16.dp)
+                .padding(bottom = 48.dp)
         )
 
 
         CarruselResenas(
-            resena = resena
+            resenas = listOf(
+                Resena(
+                    id = "1",
+                    autor = AutorResena(
+                        id = "1",
+                        nombre = "Andrés H.",
+                        avatarUrl = "",
+                        rol = "CLIENTE"
+                    ),
+                    tipo = "LECTOR",
+                    calificacion = 5,
+                    titulo = "",
+                    comentario = "Al principio me costó engancharme, pero después la historia se pone buenísima. Tiene momentos bastante turbios y una atmósfera que te deja medio incómodo. Muy buen libro.",
+                    verificada = true,
+                    fecha = "",
+                    creadoEn = "",
+                    actualizadoEn = "",
+                    usuarioId = "",
+                    libroId = ""
+                ),
+
+                Resena(
+                    id = "1",
+                    autor = AutorResena(
+                        id = "1",
+                        nombre = "Andrés H.",
+                        avatarUrl = "",
+                        rol = "CLIENTE"
+                    ),
+                    tipo = "LECTOR",
+                    calificacion = 5,
+                    titulo = "",
+                    comentario = "Al principio me costó engancharme, pero después la historia se pone buenísima.",
+                    verificada = true,
+                    fecha = "",
+                    creadoEn = "",
+                    actualizadoEn = "",
+                    usuarioId = "",
+                    libroId = ""
+                )
+            )
         )
 
-        BotonNavegacionSecundario(
-            textoBtn = "Mostrar 34 reseñas", //listaResenas.size
-            onNavigateTo = onNavigateTo
+        Text(
+            text = "Mostrar $cantidadResenas reseñas",
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth(.8f)
+                .padding(bottom =  32.dp)
+                .clickable { onNavigateTo("") }
         )
 
         Text(
             text = "¿Cómo funcionan las reseñas?",
-            style = MaterialTheme.typography.labelSmall,
-            textDecoration = TextDecoration.Underline
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Light,
+            textDecoration = TextDecoration.Underline,
+            modifier = Modifier.padding(bottom = 64.dp)
         )
-
-        HorizontalDivider(modifier = Modifier.padding(top = 16.dp, bottom = 24.dp))
     }
 }
