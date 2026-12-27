@@ -32,6 +32,7 @@ import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.ui.components.detalles.EstrellasValoracion
 import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenEtiquetaLibrero
+import cl.bootcamp.leeconnos.utils.aTiempoTranscurrido
 
 @Composable
 fun CarruselResenas(
@@ -109,7 +110,7 @@ fun CarruselResenas(
                         
                         EstrellasValoracion(
                             valoracion = resena.calificacion.toFloat(),
-                            texto = resena.actualizadoEn,
+                            texto = resena.actualizadoEn.aTiempoTranscurrido(),
                             modifier = Modifier
                                 .size(16.dp)
                                 .padding(end = 4.dp)

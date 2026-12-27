@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.ui.components.detalles.EstrellasValoracion
 import cl.bootcamp.leeconnos.ui.components.imagenes.ImagenEtiquetaLibrero
+import cl.bootcamp.leeconnos.utils.aTiempoTranscurrido
 
 @Composable
 fun ResenaLibrero(
@@ -65,7 +66,7 @@ fun ResenaLibrero(
 
         EstrellasValoracion(
             valoracion = resena.calificacion.toFloat(),
-            texto = "Hace 5 días",
+            texto = resena.actualizadoEn.aTiempoTranscurrido(),
             modifier = Modifier
                 .size(14.dp)
                 .padding(end = 4.dp)
