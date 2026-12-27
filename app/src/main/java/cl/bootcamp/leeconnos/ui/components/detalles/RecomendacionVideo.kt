@@ -17,20 +17,25 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import cl.bootcamp.leeconnos.ui.components.ReproductorYoutube
+import cl.bootcamp.leeconnos.utils.extraerYoutubeVideoId
 
 @Composable
 fun RecomendacionVideo(
-    modifier: Modifier = Modifier,
-    nombreLibrero: String = "Gregorio Samsa",
+    videoUrl: String?,
+    nombreLibrero: String,
     mood: String,
     mensajeResena: String
 ) {
+
+    val videoId = remember(videoUrl) { extraerYoutubeVideoId(videoUrl) }
 
     Column(
         modifier = Modifier
@@ -57,23 +62,31 @@ fun RecomendacionVideo(
             )
         }
 
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(color = MaterialTheme.colorScheme.secondary)
-                .padding(horizontal = 32.dp)
-        ) {
-            //Este box debería ser el video
+        if (videoId != null) {
+
             Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(163.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = MaterialTheme.shapes.extraLarge
-                        )
-            )
+                    .background(color = MaterialTheme.colorScheme.secondary)
+                    .padding(horizontal = 32.dp)
+            ) {
+                //Este box debería ser el video
+
+                ReproductorYoutube(
+                    videoId = videoId
+                )
+
+//            Box(
+//                modifier = Modifier
+//                    .fillMaxWidth()
+//                    .height(163.dp)
+//                    .background(
+//                        color = MaterialTheme.colorScheme.primary,
+//                        shape = MaterialTheme.shapes.extraLarge
+//                        )
+//            )
+            }
         }
 
         Text(

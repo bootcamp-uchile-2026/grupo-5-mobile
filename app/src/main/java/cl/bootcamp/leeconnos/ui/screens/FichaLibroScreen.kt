@@ -206,8 +206,10 @@ fun FichaLibroScreen(
 
                         item {
                             RecomendacionVideo(
+                                nombreLibrero = "Gregorio Samsa", //TODO: ver de dónde se obtiene
                                 mood = "oscuro, sensorial e inquietante",
-                                mensajeResena = "El perfume te mete en la mente de un personaje tan fascinante como perturbador. Una historia de obsesión, crimen y deseo, donde los olores tienen tanto peso como los propios personajes"
+                                mensajeResena = "El perfume te mete en la mente de un personaje tan fascinante como perturbador. Una historia de obsesión, crimen y deseo, donde los olores tienen tanto peso como los propios personajes",
+                                videoUrl = libro.videoUrl
                             )
 
                             HorizontalDivider(modifier = Modifier
