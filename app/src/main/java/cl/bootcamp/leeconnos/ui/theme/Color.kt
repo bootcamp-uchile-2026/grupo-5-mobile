@@ -62,6 +62,10 @@ val heartWishlist = Color(0xFFD92929)
 
 val bgIconoCerrarDialogoGeneros = Color(0xFF8A60C5)
 
+val brandNeutral600 = Color(0xFF666666)
+val brandBlack = Color(0xFF000000)
+val brandNeutral500 = Color(0xFF7B7B7B)
+
 //elevation y surfaces
 object AppOpacidades {
     const val elevation30 = 0.30f
@@ -90,7 +94,13 @@ data class ExtendedColors(
     val bgBannerComunidad: Color,
     val onBgBannerComunidad: Color,
 
-    val bgIconoCerrarDialogoGeneros: Color
+    val bgIconoCerrarDialogoGeneros: Color,
+
+    val gradienteCalificacionResenaArriba: Color,
+    val gradienteCalificacionResenaAbajo: Color,
+
+    val gradienteBordeExtremo: Color,
+    val gradienteBordeCentro: Color
 )
 
 

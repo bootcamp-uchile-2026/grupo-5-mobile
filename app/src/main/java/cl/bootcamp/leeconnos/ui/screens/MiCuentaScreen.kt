@@ -4,7 +4,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
-import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarSimple
+import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
 import cl.bootcamp.leeconnos.ui.screens.screendata.ScreenRoutes
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
 import cl.bootcamp.leeconnos.viewmodel.MiCuentaViewModel
@@ -44,7 +43,11 @@ fun MiCuentaScreen(
 
     Scaffold(
         topBar = {
-            AppTopBarSimple(
+            AppTopBarPrincipal(
+                navigationBack = false,
+                buscador = false,
+                listaDeseados = false,
+                carrito = false,
                 titulo = ScreenRoutes.MI_CUENTA.title
             )
         },

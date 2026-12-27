@@ -16,26 +16,26 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun CarruselCategorias(
-    listaCategorias: List<String>
+    listaCategorias: List<String>,
+    modifier: Modifier
 ) {
 
     LazyRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
     ) {
 
         items(listaCategorias) { categoria ->
 
             Text(
                 text = categoria,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Light,
                 modifier = Modifier
                     .border(
                         width = 1.dp,
                         color = MaterialTheme.colorScheme.onBackground,
-                        shape = MaterialTheme.shapes.small
+                        shape = MaterialTheme.shapes.extraLarge
                     )
                     .padding(vertical = 4.dp, horizontal = 8.dp)
             )

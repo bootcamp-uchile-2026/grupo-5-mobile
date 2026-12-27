@@ -25,8 +25,7 @@ fun ImagenFichaLibro(
         contentDescription = contentDescription,
         contentScale = ContentScale.Fit,
         modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(1f),
+            .fillMaxWidth(),
 
         placeholder = painterResource(id = R.drawable.fondo_transparente),
         error = painterResource(id = R.drawable.fondo_transparente)

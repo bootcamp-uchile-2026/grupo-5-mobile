@@ -97,6 +97,8 @@ dependencies {
     //Facebook SDK
     implementation(libs.facebook.login)
 
+    //Youtube player
+    implementation(libs.android.youtube.player)
 
     //Tests
     testImplementation(libs.junit)

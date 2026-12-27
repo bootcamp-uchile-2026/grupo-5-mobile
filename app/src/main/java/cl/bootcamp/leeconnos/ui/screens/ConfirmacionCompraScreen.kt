@@ -3,27 +3,18 @@ package cl.bootcamp.leeconnos.ui.screens
 import android.Manifest
 import android.annotation.SuppressLint
 import android.location.Location
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -31,20 +22,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import cl.bootcamp.leeconnos.R
-import cl.bootcamp.leeconnos.data.modelos.Direccion
 import cl.bootcamp.leeconnos.ui.components.botones.BotonPrincipal
 import cl.bootcamp.leeconnos.ui.components.bottombar.BottomBarSecundario
 import cl.bootcamp.leeconnos.ui.components.campostexto.CampoTextoCupon
@@ -56,17 +41,15 @@ import cl.bootcamp.leeconnos.ui.components.detalles.DetalleSubtotalCompra
 import cl.bootcamp.leeconnos.ui.components.detalles.DetalleTotalCompra
 import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoDirecciones
 import cl.bootcamp.leeconnos.ui.components.dialogos.DialogoTarjeta
-import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarSimpleNavigation
+import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
 import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
 import cl.bootcamp.leeconnos.utils.formatoPesos
 import cl.bootcamp.leeconnos.viewmodel.CheckoutViewModel
-import cl.bootcamp.leeconnos.viewmodel.MainViewModel
 import cl.bootcamp.leeconnos.viewmodel.MetodoEntrega
 import cl.bootcamp.leeconnos.viewmodel.MetodoPago
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.google.android.gms.location.LocationServices
-import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
@@ -113,10 +96,18 @@ fun ConfirmacionCompraScreen(
 
     Scaffold(
         topBar = {
-            AppTopBarSimpleNavigation(
-                titulo = SecondaryRoutes.ConfirmacionCompra.title,
-                onNavigateBack = onNavigateBack
-            )
+
+            Column {
+                AppTopBarPrincipal(
+                    onNavigateBack = onNavigateBack,
+                    titulo = SecondaryRoutes.ConfirmacionCompra.title,
+                    buscador = false,
+                    listaDeseados = false,
+                    carrito = false,
+                )
+
+                HorizontalDivider()
+            }
         },
 
         bottomBar = {

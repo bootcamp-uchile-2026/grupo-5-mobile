@@ -16,15 +16,14 @@ import cl.bootcamp.leeconnos.R
 
 @Composable
 fun CantidadItems(
-    cantidadItems: () -> Int
+    cantidadItems: () -> Int,
+    modifier: Modifier
 ){
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp, horizontal = 4.dp)
+        modifier = modifier
     ) {
 
         Icon(

@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
+//Por ahora ya no se usa
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppTopBarFichaLibro(

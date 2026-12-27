@@ -15,16 +15,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import cl.bootcamp.leeconnos.data.mapeadores.toDataClassList
 import cl.bootcamp.leeconnos.data.mapeadores.toRecomendacionDataClassList
-import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarDefault
 import cl.bootcamp.leeconnos.ui.components.BannerComunidad
-import cl.bootcamp.leeconnos.ui.components.carruseles.CarruselLibros
-import cl.bootcamp.leeconnos.ui.components.carruseles.CarruselLibrosRecomendados
 import cl.bootcamp.leeconnos.ui.components.SeccionBienvenida
 import cl.bootcamp.leeconnos.ui.components.bottombar.AppBottomBar
+import cl.bootcamp.leeconnos.ui.components.carruseles.CarruselLibros
+import cl.bootcamp.leeconnos.ui.components.carruseles.CarruselLibrosRecomendados
+import cl.bootcamp.leeconnos.ui.components.topbar.AppTopBarPrincipal
 import cl.bootcamp.leeconnos.ui.screens.screendata.ScreenRoutes
 import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
 import cl.bootcamp.leeconnos.viewmodel.HomeUiState
@@ -49,10 +46,13 @@ fun HomeScreen(
 
     Scaffold(
         topBar = {
-            AppTopBarDefault(
+            AppTopBarPrincipal(
+                navigationBack = false,
+                textoBusqueda = "",
+                placeHolderBuscador = "Busca tu libro aquí",
+                onTextoBusquedaChange = {},
                 onNavigateTo = onNavigateTo,
                 cantidadItems = { itemsCarrito.sumOf { it.cantidad } },
-                placeHolderBuscador = "Busca tu libro aquí"
             )
         },
 

@@ -63,7 +63,12 @@ val LightExtendedColors = ExtendedColors(
     bgBannerComunidad = brandPrimaryDark,
     onBgBannerComunidad = bgPrimaryWhiteAccent,
 
-    bgIconoCerrarDialogoGeneros = bgIconoCerrarDialogoGeneros
+    bgIconoCerrarDialogoGeneros = bgIconoCerrarDialogoGeneros,
+
+    gradienteCalificacionResenaArriba = brandNeutral600,
+    gradienteCalificacionResenaAbajo = brandBlack,
+    gradienteBordeExtremo = bgPrimaryWhiteAccent,
+    gradienteBordeCentro = brandNeutral500,
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -118,7 +123,12 @@ val DarkExtendedColors = ExtendedColors(
     bgBannerComunidad = brandPrimaryDark,
     onBgBannerComunidad = bgPrimaryWhite,
 
-    bgIconoCerrarDialogoGeneros = brandPrimaryDark
+    bgIconoCerrarDialogoGeneros = brandPrimaryDark,
+
+    gradienteCalificacionResenaArriba = brandNeutralLight,
+    gradienteCalificacionResenaAbajo = bgPrimaryWhiteAccent,
+    gradienteBordeExtremo = brandNeutral,
+    gradienteBordeCentro = brandNeutralLight,
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }

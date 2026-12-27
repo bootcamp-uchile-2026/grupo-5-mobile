@@ -26,7 +26,7 @@ val Typography = Typography(
     //Display
     displayLarge = TextStyle(
         fontFamily = AppSecondaryFontFamily,
-        fontSize = 72.sp,
+        fontSize = 120.sp, //Debería ser 72.dp pero este no se usa y en reseñas pide uno mucho más alto se prioriza
         lineHeight = 88.sp,
         letterSpacing = (-0.8).sp
     ),

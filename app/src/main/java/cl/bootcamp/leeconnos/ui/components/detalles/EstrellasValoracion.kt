@@ -40,9 +40,9 @@ fun EstrellasValoracion(
 
         Text(
             text = texto,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Light,
-            modifier = Modifier.padding(start = 4.dp)
+            modifier = Modifier.padding(start = 10.dp)
         )
 
     }
