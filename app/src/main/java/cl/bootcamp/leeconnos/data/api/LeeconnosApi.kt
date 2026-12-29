@@ -12,6 +12,7 @@ import cl.bootcamp.leeconnos.data.api.dto.FiltrosDto
 import cl.bootcamp.leeconnos.data.api.dto.GrupoCategoriasDto
 import cl.bootcamp.leeconnos.data.api.dto.LibroDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
+import cl.bootcamp.leeconnos.data.api.dto.ListaDeseadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
 import cl.bootcamp.leeconnos.data.api.dto.RefreshTokenRequestDto
@@ -134,6 +135,20 @@ interface LeeconnosApi {
     suspend fun eliminarDelCarrito(
         @Path("libroId") libroId: String
     ): Response<CarritoDto>
+
+    //Lista de deseados
+    @GET("listas-deseos/favoritos")
+    suspend fun getListaDeseados(): Response<ListaDeseadosDto>
+
+    @POST("listas-deseos/favoritos/libros/{libroId}")
+    suspend fun agregarADeseados(
+        @Path("libroId") libroId: String
+    ): Response<ListaDeseadosDto>
+
+    @DELETE("listas-deseos/favoritos/libros/{libroId}")
+    suspend fun eliminarDeDeseados(
+        @Path("libroId") libroId: String
+    ): Response<ListaDeseadosDto>
 
     //Direcciones
     @GET("direcciones")
