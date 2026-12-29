@@ -83,9 +83,9 @@ class MainViewModel(
     private val _libroSeleccionado = MutableStateFlow<Libro?>(null)
     val libroSeleccionado = _libroSeleccionado.asStateFlow()
 
-    //Snackbar
-    private val _mensajeSnackbar = MutableStateFlow<String?>(null)
-    val mensajeSnackbar = _mensajeSnackbar.asStateFlow()
+//    //Snackbar
+//    private val _mensajeSnackbar = MutableStateFlow<String?>(null)
+//    val mensajeSnackbar = _mensajeSnackbar.asStateFlow()
 
 
     //Carrito
@@ -132,6 +132,7 @@ class MainViewModel(
     //Lista de deseados
     fun agregarItemListaDeseados(libro: Libro) {
         viewModelScope.launch {
+
             libroRepository.toggleDeseado(libro)
         }
     }
@@ -145,20 +146,26 @@ class MainViewModel(
         }
     }
 
+    fun sincronizarListaDeseados() {
+        viewModelScope.launch {
+            libroRepository.sincronizarDeseados()
+        }
+    }
+
 
     //Seleccionar Libro
     fun seleccionarLibro(libro: Libro) {
         _libroSeleccionado.value = libro
     }
 
-    //Snackbar
-    fun mostrarMensajeSnackbar(mensaje: String) {
-        _mensajeSnackbar.value = mensaje
-    }
-
-    fun limpiarMensajeSnackbar() {
-        _mensajeSnackbar.value = null
-    }
+//    //Snackbar
+//    fun mostrarMensajeSnackbar(mensaje: String) {
+//        _mensajeSnackbar.value = mensaje
+//    }
+//
+//    fun limpiarMensajeSnackbar() {
+//        _mensajeSnackbar.value = null
+//    }
 
     //Cambiar modo oscuro
     fun toggleDarkMode(currentValue: Boolean) {

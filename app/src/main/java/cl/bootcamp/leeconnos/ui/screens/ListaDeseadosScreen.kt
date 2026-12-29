@@ -68,7 +68,7 @@ fun ListaDeseadosScreen(
             item {
 
                 CantidadItems(
-                    cantidadItems = { listaItems.sumOf { it.cantidad } },
+                    cantidadItems = { listaItems.size },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = 4.dp)

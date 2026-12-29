@@ -17,6 +17,9 @@ interface LibroDao {
     @Query("UPDATE libros_locales SET enDeseados = :enDeseados WHERE id = :libroId")
     suspend fun actualizarEstadoDeseado(libroId: String, enDeseados: Boolean)
 
+    @Query("UPDATE libros_locales SET enDeseados = 0")
+    suspend fun vaciarDeseados()
+
     // --- CARRITO ---
     @Query("SELECT * FROM libros_locales WHERE enCarrito = 1")
     fun obtenerCarrito(): Flow<List<LibroEntity>>
@@ -45,6 +48,18 @@ interface LibroDao {
     suspend fun sincronizarCarritoCompleto(librosNuevos: List<LibroEntity>) {
 
         vaciarCarrito()
+
+        librosNuevos.forEach { libro ->
+            insertarOActualizar(libro)
+        }
+
+        limpiarHuerfanos()
+    }
+
+    @Transaction
+    suspend fun sincronizarDeseadosCompleto(librosNuevos: List<LibroEntity>) {
+
+        vaciarDeseados()
 
         librosNuevos.forEach { libro ->
             insertarOActualizar(libro)

@@ -72,6 +72,7 @@ fun LeeconnosApp(
     LaunchedEffect(estaLogueado) {
         if (estaLogueado == true) {
             mainViewModel.sincronizarCarrito()
+            mainViewModel.sincronizarListaDeseados()
         }
     }
 

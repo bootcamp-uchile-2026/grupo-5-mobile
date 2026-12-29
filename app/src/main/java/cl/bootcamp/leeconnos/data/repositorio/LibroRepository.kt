@@ -8,6 +8,7 @@ import cl.bootcamp.leeconnos.data.api.dto.CarritoDto
 import cl.bootcamp.leeconnos.data.api.dto.FiltrosDto
 import cl.bootcamp.leeconnos.data.api.dto.LibroDto
 import cl.bootcamp.leeconnos.data.api.dto.LibrosPaginadosDto
+import cl.bootcamp.leeconnos.data.api.dto.ListaDeseadosDto
 import cl.bootcamp.leeconnos.data.api.dto.ModificarCantidadRequest
 import cl.bootcamp.leeconnos.data.api.dto.RecomendacionDto
 import cl.bootcamp.leeconnos.data.api.dto.ResenasPaginadasDto
@@ -37,25 +38,116 @@ class LibroRepository(
     val deseados: Flow<List<Libro>> = libroDao.obtenerDeseados()
         .map { lista -> lista.map { it.toDataClass() } }
 
-    suspend fun toggleDeseado(libro: Libro): Boolean {
-        val existente = libroDao.obtenerPorId(libro.id)
-        return if (existente == null) {
-            libroDao.insertarOActualizar(libro.toEntity(enDeseados = true, enCarrito = false))
-            true
-        } else {
-            val nuevoEstado = !existente.enDeseados
-            libroDao.actualizarEstadoDeseado(libro.id, nuevoEstado)
-            if (!nuevoEstado) {
-                libroDao.limpiarHuerfanos()
-            }
-            nuevoEstado
-        }
-    }
-
     val carrito: Flow<List<Libro>> = libroDao.obtenerCarrito()
         .map { lista -> lista.map { it.toDataClass() } }
 
     val generosPrincipales: Flow<List<GeneroEntity>> = generoDao.obtenerGeneros()
+
+    //Lista Deseados
+
+    suspend fun sincronizarDeseados(): Result<Unit> {
+
+        return withContext(Dispatchers.IO) {
+
+            try {
+
+                val response = api.getListaDeseados()
+
+                if (response.isSuccessful && response.body() != null) {
+
+                    sincronizarDeseadosLocal(response.body()!!)
+                    Result.success(Unit)
+
+                } else {
+                    val mensajeError = extraerMensajeError(response)
+                    Result.failure(Exception("Error al sincronizar la lista de deseos: $mensajeError"))
+                }
+
+            } catch (e: Exception) {
+                Result.failure(Exception("Sin conexión a internet"))
+            }
+        }
+    }
+
+    suspend fun toggleDeseado(libro: Libro): Result<Boolean> {
+
+        return withContext(Dispatchers.IO) {
+
+            val estadoAnterior = libroDao.obtenerPorId(libro.id)
+            val nuevoEstado = if (estadoAnterior != null) !estadoAnterior.enDeseados else true
+
+            try {
+
+                if (estadoAnterior == null) {
+                    libroDao.insertarOActualizar(libro.toEntity(enDeseados = nuevoEstado, enCarrito = false))
+
+                } else {
+                    libroDao.actualizarEstadoDeseado(libro.id, nuevoEstado)
+                    if (!nuevoEstado) libroDao.limpiarHuerfanos()
+                }
+
+                val response = if (nuevoEstado) {
+                    api.agregarADeseados(libro.id)
+
+                } else {
+                    api.eliminarDeDeseados(libro.id)
+                }
+
+                if (response.isSuccessful && response.body() != null) {
+
+                    sincronizarDeseadosLocal(response.body()!!)
+                    Result.success(nuevoEstado)
+
+                } else {
+
+                    revertirCambioDeseados(estadoAnterior, libro.id)
+
+                    val mensajeError = extraerMensajeError(response)
+                    Result.failure(Exception(mensajeError))
+                }
+
+            } catch (e: Exception) {
+                revertirCambioDeseados(estadoAnterior, libro.id)
+                Result.failure(Exception("Verifica tu conexión a internet"))
+            }
+        }
+    }
+
+    private suspend fun sincronizarDeseadosLocal(datosRemotos: ListaDeseadosDto) {
+
+        val entities = datosRemotos.items.map { dto ->
+            dto.toDataClass().toEntity(enDeseados = true, enCarrito = false)
+        }
+
+        //Corrige la posibilidad de que esté en deseados y en el carrito
+        val entitiesConEstadoRecuperado = entities.map { entityNueva ->
+
+            val existente = libroDao.obtenerPorId(entityNueva.id)
+
+            if (existente != null) {
+                entityNueva.copy(enCarrito = existente.enCarrito, cantidadCarrito = existente.cantidadCarrito)
+
+            } else {
+                entityNueva
+            }
+        }
+
+        libroDao.sincronizarDeseadosCompleto(entitiesConEstadoRecuperado)
+    }
+
+    private suspend fun revertirCambioDeseados(estadoAnterior: LibroEntity?, libroId: String) {
+
+        if (estadoAnterior == null) {
+
+            libroDao.actualizarEstadoDeseado(libroId, false)
+            libroDao.limpiarHuerfanos()
+
+        } else {
+            libroDao.insertarOActualizar(estadoAnterior)
+        }
+    }
+
+    //Carrito
 
     //Sincroniza al entrar al carrito por si hay diferencia con el servidor
     suspend fun sincronizarCarrito(): Result<Unit> {
