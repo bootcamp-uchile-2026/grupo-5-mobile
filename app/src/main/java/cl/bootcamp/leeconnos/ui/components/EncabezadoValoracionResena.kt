@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -20,39 +21,42 @@ import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.R
 import cl.bootcamp.leeconnos.ui.theme.AppSecondaryFontFamily
 import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
+import cl.bootcamp.leeconnos.utils.TamanoValoracion
 
 @Composable
 fun EncabezadoValoracionResena(
-    calificacion: String
+    calificacion: String,
+    modifier: Modifier = Modifier,
+    tamano: TamanoValoracion = TamanoValoracion.GRANDE
 ){
+    val estiloTexto = tamano.obtenerEstilo(MaterialTheme.typography)
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(bottom = 12.dp)
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_planta_izquierda_resena),
             contentDescription = null,
-            modifier = Modifier
-                .padding(top = 26.dp)
-                .height(97.dp)
-                .width(59.dp)
+            modifier = Modifier.size(width = tamano.anchoPlanta, height = tamano.altoPlanta)
+
         )
 
         TextoCalificacionResenaGradiente(
-            resena = calificacion
+            calificacion = calificacion,
+            style = estiloTexto,
+            grosorBorde = tamano.grosorBorde,
+            offsetSombra = tamano.sombra,
+            blurSombra = tamano.sombra
         )
 
         Image(
             painter = painterResource(id = R.drawable.ic_planta_derecha_resena),
             contentDescription = null,
-            modifier = Modifier
-                .padding(top = 26.dp)
-                .height(97.dp)
-                .width(59.dp)
+            modifier = Modifier.size(width = tamano.anchoPlanta, height = tamano.altoPlanta)
         )
     }
 }

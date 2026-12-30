@@ -14,15 +14,22 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.ui.theme.AppSecondaryFontFamily
 import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 
 @Composable
 fun TextoCalificacionResenaGradiente(
-    resena: String,
-    modifier: Modifier = Modifier
-) {
+    calificacion: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.displayLarge,
+    grosorBorde: Dp = 2.dp,
+    offsetSombra: Dp = 4.dp,
+    blurSombra: Dp = 4.dp
+    ) {
 
     val extendedColors = LocalExtendedColors.current
     val density = LocalDensity.current
@@ -42,21 +49,21 @@ fun TextoCalificacionResenaGradiente(
         )
     )
 
-    val grosorBordePx = with(density) { 2.dp.toPx() }
-    val offsetSombraPx = with(density) { 4.dp.toPx() }
-    val blurSombraPx = with(density) { 4.dp.toPx() }
+    val grosorBordePx = with(density) { grosorBorde.toPx() }
+    val offsetSombraPx = with(density) { offsetSombra.toPx() }
+    val blurSombraPx = with(density) { blurSombra.toPx() }
 
-    val estiloBase = MaterialTheme.typography.displayLarge.copy(
+    val estiloBase = style.copy(
         fontFamily = AppSecondaryFontFamily
     )
 
     Box(
         modifier = modifier
-            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .padding(horizontal = grosorBorde * 2, vertical = offsetSombra)
     ) {
 
         Text(
-            text = resena,
+            text = calificacion,
             style = estiloBase.copy(
                 color = extendedColors.gradienteCalificacionResenaAbajo,
                 shadow = Shadow(
@@ -68,7 +75,7 @@ fun TextoCalificacionResenaGradiente(
         )
 
         Text(
-            text = resena,
+            text = calificacion,
             style = estiloBase.copy(
                 brush = gradienteBorde,
                 drawStyle = Stroke(
@@ -78,7 +85,7 @@ fun TextoCalificacionResenaGradiente(
         )
 
         Text(
-            text = resena,
+            text = calificacion,
             style = estiloBase.copy(
                 brush = gradienteRelleno
             )

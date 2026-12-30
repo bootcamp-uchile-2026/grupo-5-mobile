@@ -4,7 +4,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,6 +21,7 @@ import cl.bootcamp.leeconnos.data.modelos.AutorResena
 import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.ui.components.botones.BotonNavegacionSecundario
 import cl.bootcamp.leeconnos.ui.components.carruseles.CarruselResenas
+import cl.bootcamp.leeconnos.ui.screens.screendata.SecondaryRoutes
 import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 
 @Composable
@@ -34,6 +37,8 @@ fun SeccionResenas(
         modifier = Modifier
             .fillMaxWidth()
     ) {
+
+
 
         EncabezadoValoracionResena(
             calificacion = calificacion
@@ -71,7 +76,7 @@ fun SeccionResenas(
             modifier = Modifier
                 .fillMaxWidth(.8f)
                 .padding(bottom =  32.dp)
-                .clickable { onNavigateTo("") }
+                .clickable { onNavigateTo(SecondaryRoutes.Resenas.route) }
         )
 
         Text(

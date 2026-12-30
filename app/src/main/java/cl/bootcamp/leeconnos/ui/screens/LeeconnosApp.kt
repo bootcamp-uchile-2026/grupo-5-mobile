@@ -133,7 +133,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = SecondaryRoutes.BienvenidaScreen.route,
-            route = SecondaryRoutes.BienvenidaScreen.graph!! //No puede ser null ya que está hardcodeado en el enum
+            route = SecondaryRoutes.BienvenidaScreen.graph!! 
         ) {
 
             composable(SecondaryRoutes.BienvenidaScreen.route) {
@@ -243,7 +243,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = SecondaryRoutes.Carrito.route,
-            route = SecondaryRoutes.Carrito.graph!! //No puede ser null ya que está hardcodeado en el enum
+            route = SecondaryRoutes.Carrito.graph!! //No pueden ser null ya que están hardcodeados en enum
         ) {
 
             composable(SecondaryRoutes.Carrito.route) {
@@ -264,6 +264,12 @@ fun LeeconnosApp(
         }
 
         composable(SecondaryRoutes.ListaDeseados.route) {
+
+            //Sincronizamos la lista de deseados al entrar a la pantalla
+            LaunchedEffect(Unit) {
+                mainViewModel.sincronizarListaDeseados()
+            }
+
             ListaDeseadosScreen(
                 mainViewModel = mainViewModel,
                 onNavigateBack = { navController.popBackStack() },
@@ -275,7 +281,7 @@ fun LeeconnosApp(
 
         navigation(
             startDestination = SecondaryRoutes.FichaLibro.route,
-            route = SecondaryRoutes.FichaLibro.graph!! //No puede ser null ya que está hardcodeado en el enum
+            route = SecondaryRoutes.FichaLibro.graph!! 
         ) {
 
             composable(SecondaryRoutes.FichaLibro.route) {
@@ -289,14 +295,16 @@ fun LeeconnosApp(
             }
 
             composable(SecondaryRoutes.Resenas.route) {
-                //Pantalla reseñas
+                ResenasScreen(
+                    onNavigateBack = { navController.popBackStack() }
+                )
             }
         }
 
 
         navigation(
             startDestination = SecondaryRoutes.ConfirmacionCompra.route,
-            route = SecondaryRoutes.ConfirmacionCompra.graph!! //No puede ser null ya que está hardcodeado en el enum
+            route = SecondaryRoutes.ConfirmacionCompra.graph!! 
         ) {
 
 
