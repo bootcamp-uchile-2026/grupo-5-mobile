@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import cl.bootcamp.leeconnos.data.modelos.Resena
 import cl.bootcamp.leeconnos.ui.components.detalles.EstrellasValoracion
@@ -20,7 +21,9 @@ import cl.bootcamp.leeconnos.utils.aTiempoTranscurrido
 
 @Composable
 fun ResenaLibrero(
-    resena: Resena
+    resena: Resena,
+    tamanoImagen: Dp = 72.dp,
+    cantidadResenas: String? = "(56 reseñas)"
 ) {
 
     Column (
@@ -39,10 +42,12 @@ fun ResenaLibrero(
             ImagenEtiquetaLibrero(
                 imagen = resena.autor.avatarUrl,
                 contentDescription = "",
-                tamanoImagen = 72.dp
+                tamanoImagen = tamanoImagen
             )
 
-            Column {
+            Column(
+                verticalArrangement = Arrangement.Center
+            ){
                 Text(
                     text = resena.autor.nombre,
                     style = MaterialTheme.typography.bodySmall,
@@ -56,11 +61,13 @@ fun ResenaLibrero(
                     modifier = Modifier.padding(vertical = 4.dp)
                 )
 
-                Text(
-                    text = "(56 reseñas)", //TODO: Endpoint no trae total de reseñas de x librero
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Light
-                )
+                if (cantidadResenas != null) {
+                    Text(
+                        text = cantidadResenas, //TODO: Endpoint no trae total de reseñas de x librero
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Light
+                    )
+                }
             }
         }
 

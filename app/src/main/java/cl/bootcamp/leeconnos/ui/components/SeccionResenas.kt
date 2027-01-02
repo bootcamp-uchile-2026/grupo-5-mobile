@@ -26,6 +26,7 @@ import cl.bootcamp.leeconnos.ui.theme.LocalExtendedColors
 
 @Composable
 fun SeccionResenas(
+    libroId: String,
     resenas: List<Resena>,
     calificacion: String,
     cantidadResenas: Int,
@@ -76,7 +77,9 @@ fun SeccionResenas(
             modifier = Modifier
                 .fillMaxWidth(.8f)
                 .padding(bottom =  32.dp)
-                .clickable { onNavigateTo(SecondaryRoutes.Resenas.route) }
+                .clickable {
+                    onNavigateTo(SecondaryRoutes.Resenas.route + "/${libroId}")
+                }
         )
 
         Text(

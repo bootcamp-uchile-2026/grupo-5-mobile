@@ -17,6 +17,7 @@ import cl.bootcamp.leeconnos.viewmodel.HomeViewModel
 import cl.bootcamp.leeconnos.viewmodel.LoginViewModel
 import cl.bootcamp.leeconnos.viewmodel.MainViewModel
 import cl.bootcamp.leeconnos.viewmodel.MiCuentaViewModel
+import cl.bootcamp.leeconnos.viewmodel.ResenasViewModel
 import com.google.android.libraries.places.api.Places
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
@@ -155,6 +156,13 @@ val appModule = module {
     viewModel {
         FichaLibroViewModel(
             libroRepository = get()
+        )
+    }
+
+    viewModel {
+        ResenasViewModel(
+            libroRepository = get(),
+            savedStateHandle = get()
         )
     }
 }

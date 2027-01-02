@@ -294,7 +294,10 @@ fun LeeconnosApp(
                 )
             }
 
-            composable(SecondaryRoutes.Resenas.route) {
+            composable(
+                route = SecondaryRoutes.Resenas.route + "/{libroId}",
+                arguments = listOf(navArgument("libroId") { type = NavType.StringType })
+            ) {
                 ResenasScreen(
                     onNavigateBack = { navController.popBackStack() }
                 )

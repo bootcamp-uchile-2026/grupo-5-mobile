@@ -220,6 +220,7 @@ fun FichaLibroScreen(
 
                         item {
                             SeccionResenas(
+                                libroId = libro.id,
                                 resenas = resenasLectores,
                                 calificacion = "${libro.calificacion.toFloat()}",
                                 cantidadResenas = resumen?.cantidad ?: 0,
